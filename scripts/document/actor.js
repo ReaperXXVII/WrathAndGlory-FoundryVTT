@@ -179,19 +179,7 @@ export class WrathAndGloryActor extends WarhammerActor {
             power = this.items.get(power) || await fromUuid(power)
         }
 
-        if (game.user.targets.size > 1 && power.system.multiTarget)
-        {
-            return Promise.all(game.user.targets.map(i => {
-                let contextCopy = foundry.utils.deepClone(context);
-                contextCopy.targets = [i];
-                contextCopy.multi = game.user.targets.size;
-                return this._setupTest(PowerDialog, PowerTest, power, contextCopy, options);
-            }))
-        }
-        else 
-        {
-            return this._setupTest(PowerDialog, PowerTest, power, context, options);
-        }
+        return this._setupTest(PowerDialog, PowerTest, power, context, options);
     }
 
     async setupAbilityRoll(ability, context = {}, options) {
@@ -363,7 +351,7 @@ export class WrathAndGloryActor extends WarhammerActor {
         {
             if (await foundry.applications.api.Dialog.confirm({
                 window: { title : "Full Defence"},
-                content : `<p>Dodge Area of Effect?</p>`
+                content : `<p><strong>${this.name}</strong>: Dodge Area of Effect?</p>`
             }))
             {
                 await this.addCondition("full-defence", {}, {resilience : true})
@@ -390,6 +378,14 @@ export class WrathAndGloryActor extends WarhammerActor {
         if (ignoreArmour)
         {
             modifiers.resilience.push({value:  -resilience.armour, label: "Ignore Armour"});
+        }
+        else if (test?.result.calledShot?.bypass)
+        {
+            let bypassed = Math.min(test?.result.calledShot?.bypass, resilience.armour);
+            if (bypassed > 0)
+            {
+                modifiers.resilience.push({value: -bypassed, label: "Bypass Armour (Called Shot)"});
+            }
         }
 
         let addModifierBreakdown = (type, label) => {
@@ -730,6 +726,7 @@ export class WrathAndGloryActor extends WarhammerActor {
 
         if (!existing) {
             effect.name = game.i18n.localize(effect.name)
+            effect.description = game.wng.config.conditionDescriptions?.[effect.id];
             return this.createEmbeddedDocuments("ActiveEffect", [effect], foundry.utils.mergeObject(options, {condition: true}))
         }
     }
