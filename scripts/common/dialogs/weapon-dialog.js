@@ -33,9 +33,9 @@ async _prepareContext(options)
 {
   let context = await super._prepareContext(options);
   context.calledShotSizes = {
-    "tiny" : "SIZE.TINY",
-    "small" : "SIZE.SMALL",
     "medium" : "SIZE.MEDIUM",
+    "small" : "SIZE.SMALL",
+    "tiny" : "SIZE.TINY",
   }
 
   context.salvoOptions = {
@@ -104,14 +104,11 @@ async _prepareContext(options)
     let weapon = this.weapon;
 
     this.tooltips.start(this)
-    this.fields.pool += (weapon.attack?.base || 0)  + (weapon.attack?.bonus || 0)
-    this.fields.damage += weapon.system.damage.base + weapon.system.damage.bonus + (weapon.system.damage.rank * this.actor.system.advances?.rank || 0)
-    this.fields.ed.value += weapon.system.damage.ed.base + weapon.system.damage.ed.bonus + (weapon.system.damage.ed.rank * this.actor.system.advances?.rank || 0)
-    this.fields.ap.value += weapon.system.damage.ap.base + weapon.system.damage.ap.bonus + (weapon.system.damage.ap.rank * this.actor.system.advances?.rank || 0)
-
-    if (weapon.isMelee && weapon.system.damage.attribute) {
-      this.fields.damage += this.actor.system.attributes[weapon.system.damage.attribute].total
-    }
+    const intrinsic = this._intrinsicRollValues();
+    this.fields.pool += intrinsic.pool;
+    this.fields.damage += intrinsic.damage;
+    this.fields.ed.value += intrinsic.ed;
+    this.fields.ap.value += intrinsic.ap;
     this.tooltips.finish(this, "Weapon")
 
 
@@ -131,25 +128,17 @@ async _prepareContext(options)
       this.tooltips.finish(this, "Surprise Attack")
     }
 
-    // Called Shots
-    if (this.fields.calledShot.size)
+    // Called Shots: only the three actual target sizes apply a modifier.
+    // None uses an empty value, preserving all existing no-called-shot checks.
+    const calledShotSize = this.fields.calledShot?.size;
+    const calledShotModifier = calledShotSize === "medium" ? 1
+        : calledShotSize === "small" ? 2
+        : calledShotSize === "tiny" ? 3 : 0;
+    if (calledShotModifier > 0)
     {
       this.tooltips.start(this)
-      let value = 0
-      switch(this.fields.calledShot.size)
-      {
-        case "tiny" :
-          value = 3;
-          break;
-        case "small" : 
-          value = 2;
-          break;
-        case "medium" : 
-          value = 1;
-          break;
-      }
-      this.fields.difficulty += value;
-      this.fields.ed.value += value;
+      this.fields.difficulty += calledShotModifier;
+      this.fields.ed.value += calledShotModifier;
       this.tooltips.finish(this, game.i18n.localize("WEAPON.CALLED_SHOT"))
     }
 
@@ -241,6 +230,7 @@ async _prepareContext(options)
           if (target && target.actor)
           {
             this.fields.difficulty = target.actor.combat.defence.total
+            this._rollBaseValues.difficulty = this.fields.difficulty;
             this.tooltips.set("difficulty", target.actor.combat.defence.total, "Target Defence")
 
             
@@ -272,6 +262,7 @@ async _prepareContext(options)
     if (this.weapon.system.traits.has("blast"))
     {
       this.fields.difficulty = 3
+      this._rollBaseValues.difficulty = this.fields.difficulty;
       this.tooltips.set("difficulty", 3, "Blast", true)
     }
   }

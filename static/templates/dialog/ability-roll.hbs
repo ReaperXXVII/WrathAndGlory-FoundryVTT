@@ -1,37 +1,30 @@
 <div class="attack">
-    <div class="form-group" data-tooltip="{{tooltips.damage}}" data-tooltip-direction="LEFT">
+    <div class="form-group" data-roll-field="damage" data-tooltip="{{rollRows.damage.tooltip}}" data-tooltip-direction="LEFT">
         <label>{{localize "WEAPON.DAMAGE"}}</label>
         <div class="form-fields">
-            <input data-tooltip-direction="LEFT" name="damage" type="number" value="{{fields.damage}}" />
+            <input type="number" step="1" value="{{rollRows.damage.value}}" data-roll-value aria-label="Damage value" />
+            <input type="number" step="1" value="{{rollRows.damage.bonus}}" data-roll-bonus aria-label="Damage bonus" />
+            <input name="damage" type="number" value="{{rollRows.damage.total}}" data-roll-total readonly aria-label="Total Damage" />
         </div>
     </div>
-    <div class="form-group labels">
-        <label></label>
-        <div class="form-fields">
-            <div>Value</div>
-            <div>Dice</div>
-        </div>
-    </div>
-    <div class="form-group">
+    <div class="form-group" data-roll-field="ed" data-tooltip="{{rollRows.ed.tooltip}}" data-tooltip-direction="LEFT">
         <label>{{localize "WEAPON.ED"}}</label>
         <div class="form-fields">
-
-            <input data-tooltip="{{tooltips.ed}}" data-tooltip-direction="LEFT" name="ed.value" type="number"
-                value="{{fields.ed.value}}" />
-            <input data-tooltip="{{tooltips.ed.dice}}" data-tooltip-direction="LEFT" name="ed.dice" type="text"
-                value="{{fields.ed.dice}}" />
+            <input type="number" step="1" value="{{rollRows.ed.value}}" data-roll-value aria-label="ED value" />
+            <input type="number" step="1" value="{{rollRows.ed.bonus}}" data-roll-bonus aria-label="ED bonus" />
+            <input name="ed.value" type="number" value="{{rollRows.ed.total}}" data-roll-total readonly aria-label="Total ED" />
         </div>
     </div>
-    <div class="form-group">
+    <div class="form-group" data-roll-field="ap" data-tooltip="{{rollRows.ap.tooltip}}" data-tooltip-direction="LEFT">
         <label>{{localize "WEAPON.AP"}}</label>
         <div class="form-fields">
-
-            <input data-tooltip="{{tooltips.ap}}" data-tooltip-direction="LEFT" name="ap.value" type="number"
-                value="{{fields.ap.value}}" />
-            <input data-tooltip="{{tooltips.ap.dice}}" data-tooltip-direction="LEFT" name="ap.dice" type="text"
-                value="{{fields.ap.dice}}" />
+            <input type="number" step="1" value="{{rollRows.ap.value}}" data-roll-value aria-label="AP value" />
+            <input type="number" step="1" value="{{rollRows.ap.bonus}}" data-roll-bonus aria-label="AP bonus" />
+            <input name="ap.value" type="number" value="{{rollRows.ap.total}}" data-roll-total readonly aria-label="Total AP" />
         </div>
     </div>
+    <input type="hidden" name="ed.dice" value="{{fields.ed.dice}}" />
+    <input type="hidden" name="ap.dice" value="{{fields.ap.dice}}" />
     <hr>
     <div class="form-group labels">
         <label></label>
