@@ -33,9 +33,9 @@ async _prepareContext(options)
 {
   let context = await super._prepareContext(options);
   context.calledShotSizes = {
-    "tiny" : "SIZE.TINY",
-    "small" : "SIZE.SMALL",
     "medium" : "SIZE.MEDIUM",
+    "small" : "SIZE.SMALL",
+    "tiny" : "SIZE.TINY",
   }
 
   context.salvoOptions = {
