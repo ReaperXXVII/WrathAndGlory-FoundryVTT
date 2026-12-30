@@ -332,6 +332,8 @@ WNG.filterValues = {
 
 WNG.avoidTestTemplate = "systems/wrath-and-glory/templates/apps/effect-avoid-test.hbs",
 WNG.effectScripts = {},
+WNG.conditionDescriptions = {}
+
 
 WNG.logFormat = [`%cW & G` + `%c @MESSAGE`, "color: #DDD;background: #8a2e2a;font-weight:bold", "color: unset"],
 WNG.rollClasses = {},
@@ -369,7 +371,9 @@ WNG.premiumModules = {
     "wng-darktide" : "Darktide: Extraction",
     "wng-voa" : "Vow of Absolution",
     "wng-aeldari" : "Aeldari: Inheritance of Embers",
-    "wng-daemons" : "Threat Assessment: Daemons & Heretics"
+    "wng-daemons" : "Threat Assessment: Daemons & Heretics",
+    "wng-russ" : "Sons of Russ",
+    "wng-gilead" : "Adventures in Gilead"
 }
 
 WNG.transferTypes = {
@@ -493,7 +497,7 @@ WNG.systemEffects = {
                 label : "Transcendent",
                 options : {
                     hideScript : "return !args.power",
-                    activateScript : "return true;",
+                    activateScript : "return true;"
                 }
             }]
         }
