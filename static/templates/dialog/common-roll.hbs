@@ -9,27 +9,41 @@
             {{/each}}
         </div>
     {{/if}}
-
-        <div class="form-group" {{#if noDn }}style="display: none" {{/if}} data-tooltip="{{tooltips.difficulty}}"
-            data-tooltip-direction="LEFT">
-            <label>{{localize "DIALOG.DN"}}</label>
-            <div class="form-fields">
-                <input name="difficulty" type="number" value="{{fields.difficulty}}" />
-            </div>
-        </div>
-        <div class="form-group" data-tooltip="{{tooltips.pool}}" data-tooltip-direction="LEFT">
-            <label>{{localize "DIALOG.DICE_POOL"}}</label>
-            <div class="form-fields">
-                <input name="pool" type="number" value="{{fields.pool}}" />
-            </div>
-        </div>
         {{#unless noWrath}}
             <div class="form-group" data-tooltip="{{tooltips.wrath}}" data-tooltip-direction="LEFT">
                 <label>{{localize "DIALOG.WRATH"}}</label>
                 <div class="form-fields">
-                    <input name="wrath" class="base" type="number" value="{{fields.wrath}}" />
+                    <input name="wrath" class="base" type="number" value="{{fields.wrath}}" />           
                 </div>
             </div>
         {{/unless}}
+        <div class="form-group labels">
+            <label></label>
+            <div class="form-fields">
+                <div>Value</div>
+                <div>Bonus</div> {{!Changes it from Dice}}
+                <div>Total</div>
+            </div>
+        </div>
+        {{#if noDn}}
+            <input type="hidden" name="difficulty" value="{{fields.difficulty}}" />
+        {{else}}
+            <div class="form-group" data-roll-field="difficulty" data-tooltip="{{rollRows.difficulty.tooltip}}" data-tooltip-direction="LEFT">
+                <label>{{localize "DIALOG.DN"}}</label>
+                <div class="form-fields">
+                    <input type="number" step="1" value="{{rollRows.difficulty.value}}" data-roll-value aria-label="DN value" />
+                    <input type="number" step="1" value="{{rollRows.difficulty.bonus}}" data-roll-bonus aria-label="DN bonus" />
+                    <input name="difficulty" type="number" value="{{rollRows.difficulty.total}}" data-roll-total readonly aria-label="Total DN" />
+                </div>
+            </div>
+        {{/if}}
+        <div class="form-group" data-roll-field="pool" data-tooltip="{{rollRows.pool.tooltip}}" data-tooltip-direction="LEFT">
+            <label>{{localize "DIALOG.DICE_POOL"}}</label>
+            <div class="form-fields">
+                <input type="number" step="1" value="{{rollRows.pool.value}}" data-roll-value aria-label="Dice pool value" />
+                <input type="number" step="1" value="{{rollRows.pool.bonus}}" data-roll-bonus aria-label="Dice pool bonus" />
+                <input name="pool" type="number" value="{{rollRows.pool.total}}" data-roll-total readonly aria-label="Total dice pool" />
+            </div>
+        </div>
 
 </div>

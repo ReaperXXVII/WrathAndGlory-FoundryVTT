@@ -61,13 +61,12 @@ async _prepareContext(options)
   computeFields()
   {
     super.computeFields();
-    let ability = this.ability;
-
+    const intrinsic = this._intrinsicRollValues();
     this.tooltips.start(this)
-    this.fields.pool += (ability.attack?.base || 0)  + (ability.attack?.bonus || 0)
-    this.fields.damage += ability.system.damage.base + ability.system.damage.bonus + (ability.system.damage.rank * this.actor.system.advances?.rank || 0)
-    this.fields.ed.value += ability.system.damage.ed.base + ability.system.damage.ed.bonus + (ability.system.damage.ed.rank * this.actor.system.advances?.rank || 0)
-    this.fields.ap.value += ability.system.damage.ap.base + ability.system.damage.ap.bonus + (ability.system.damage.ap.rank * this.actor.system.advances?.rank || 0)
+    this.fields.pool += intrinsic.pool;
+    this.fields.damage += intrinsic.damage;
+    this.fields.ed.value += intrinsic.ed;
+    this.fields.ap.value += intrinsic.ap;
 
     this.tooltips.finish(this, "Ability")
   }
@@ -84,6 +83,7 @@ async _prepareContext(options)
     if (this.ability.system.traits.has("blast"))
     {
       this.fields.difficulty = 3
+      this._rollBaseValues.difficulty = this.fields.difficulty;
       this.tooltips.set("difficulty", 3, "Blast", true)
     }
   }
