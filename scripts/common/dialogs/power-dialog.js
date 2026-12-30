@@ -91,12 +91,11 @@ export class PowerDialog extends AttackDialog {
     }
     this.tooltips.finish(this, `Multi-Attack (${this.context.multi} Targets)`)
 
-    let power = this.power;
-  
+    const intrinsic = this._intrinsicRollValues();
     this.tooltips.start(this)
-    this.fields.damage += power.system.damage.base + power.system.damage.bonus
-    this.fields.ed.value += power.system.damage.ed.base + power.system.damage.ed.bonus
-    this.fields.ap.value += power.system.damage.ap.base + power.system.damage.ap.bonus
+    this.fields.damage += intrinsic.damage;
+    this.fields.ed.value += intrinsic.ed;
+    this.fields.ap.value += intrinsic.ap;
     this.tooltips.finish(this, "Power")
   
   }
@@ -134,11 +133,13 @@ export class PowerDialog extends AttackDialog {
       {
         this.fields.difficulty = (0, eval)(Roll.replaceFormulaData(this.power.system.dn, this.target.getRollData()))
       }
+      this._rollBaseValues.difficulty = this.fields.difficulty;
       this.tooltips.set("difficulty", this.fields.difficulty, this.power.name + " DN");
     }
     else 
     {
       this.fields.difficulty = null;
+      this._rollBaseValues.difficulty = null;
     }
   }
 
