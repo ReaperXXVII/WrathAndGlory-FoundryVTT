@@ -29,8 +29,8 @@ export class ArmourModel extends EquippedItemModel
         return Number(this.traits.has("armourHeavy")?.rating) || 0;
     }
 
-    get layer() {
-        return Number(this.traits.has("layer")?.rating) || 0;
+    get bulk() {
+        return Number(this.traits.has("bulk")?.rating) || 0;
     }
 
     get cumbersome() {

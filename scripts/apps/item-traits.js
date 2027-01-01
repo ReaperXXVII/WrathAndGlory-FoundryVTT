@@ -27,8 +27,8 @@ export default class ItemTraits extends WHFormApplication
     };
 
     async _prepareContext() {
-        let context = await super._prepareContext(); 
-        context.custom = this.constructCustomString(this.document.system.traits);
+        let existing = this.document._source.system.traits.list.find(t => t.name == i);
+        this.document.update({"system.traits.list": newTraits});
         try {
 
             context.traits = Object.keys(this.document.system.traitsAvailable).map(i => {
@@ -77,16 +77,8 @@ export default class ItemTraits extends WHFormApplication
                     traitObj.type = this.options.type
                 newTraits.push(traitObj)
             }
-        }
-        let update = {"system.traits.list": newTraits};
-
-        if (this.document.type === "armour")
-        {
-           update["system.invulnerable"] = false;
-        }
-
-        this.document.update(update);
-    }
+        
+        this.document.update({"system.traits.list": newTraits});
 
     parseCustomTraits(string)
     {
