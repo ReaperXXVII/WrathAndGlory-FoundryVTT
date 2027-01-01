@@ -18,9 +18,15 @@ export class ArmourModel extends EquippedItemModel
         schema.category = new fields.StringField({initial: "armour"});
         schema.rating = new fields.NumberField({min : 0});
         schema.base = new fields.NumberField({min : 0});
+        schema.encumbrance = new fields.NumberField({initial: 0, min: 0});
+        schema.flex = new fields.NumberField({initial: 0, min: 0});
         schema.traits = new fields.EmbeddedDataField(TraitsModel);
         schema.invulnerable = new fields.BooleanField({});
         return schema;
+    }
+
+    get heavy() {
+        return Number(this.traits.has("armourHeavy")?.rating) || 0;
     }
 
     getOtherEffects()

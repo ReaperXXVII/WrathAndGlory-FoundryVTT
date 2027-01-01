@@ -698,6 +698,12 @@
       },
       "armour": {
         "FIELDS": {
+          "encumbrance": {
+            "label": "Encumbrance"
+          },
+          "flex": {
+            "label": "Flex"
+          },
           "rating": {
             "label": "Rating"
           },

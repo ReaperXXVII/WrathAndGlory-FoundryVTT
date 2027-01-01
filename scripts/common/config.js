@@ -104,9 +104,11 @@ WNG.weaponTraits = {
 }
 
 WNG.armourTraits = {
+    "armourHeavy": "TRAIT.Heavy",
     "bulk": "TRAIT.Bulk",
     "cumbersome": "TRAIT.Cumbersome",
     "ereWeGo": "TRAIT.EreWeGo",
+    "invulnerable": "ARMOUR.INVULNERABLE",
     "powerField": "TRAIT.PowerField",
     "powered": "TRAIT.Powered",
     "shield": "TRAIT.Shield"
@@ -127,8 +129,18 @@ WNG.vehicleTraits = {
     "walker": "TRAIT.Walker",
 }
 
+WNG.armourTraitHasRating = {
+    "armourHeavy": true,
+    "bulk": true,
+    "cumbersome": false,
+    "ereWeGo": false,
+    "invulnerable": false,
+    "powerField": false,
+    "powered": true,
+    "shield": false,
+}
 
-WNG.traitHasRating = {
+WNG.weaponTraitHasRating = {
     "accurate": true,
     "agonising": false,
     "arc": true,
@@ -154,12 +166,9 @@ WNG.traitHasRating = {
     "unwieldy": true,
     "waaagh!": false,
     "warpWeapons": false,
-    "bulk": true,
-    "cumbersome": false,
-    "ereWeGo": false,
-    "powerField": false,
-    "powered": true,
-    "shield": false,
+}
+
+WNG.vehicleTraitHasRating = {
     "allTerrain": false,
     "amphibious": false,
     "bike": false,
@@ -171,7 +180,13 @@ WNG.traitHasRating = {
     "reliable": false,
     "sealed": false,
     "turboBoost": true,
-    "walker": false
+    "walker": false,
+}
+
+WNG.traitHasRating = {
+    ...WNG.weaponTraitHasRating,
+    ...WNG.armourTraitHasRating,
+    ...WNG.vehicleTraitHasRating,
 }
 
 WNG.ranges = {
