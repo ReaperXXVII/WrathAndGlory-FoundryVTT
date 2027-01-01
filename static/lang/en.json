@@ -70,7 +70,7 @@
   "ARMOUR.NAME": "Name",
   "ARMOUR.DESCRIPTION": "Description",
   "ARMOUR.RATING": "Rating",
-  "ARMOUR.RATING_FULL": "Armour Rating [AR]",
+  "ARMOUR.RATING_FULL": "Armour Rating",
   "ARMOUR.TRAITS": "Traits",
   "ARMOUR.VALUE": "Value",
   "ARMOUR.RARITY": "Rarity",
@@ -361,6 +361,8 @@
   "RANK.DOUBLE": "+Double Rank",
   "RANK.MINUS_SINGLE": "-Rank",
   "RANK.MINUS_DOUBLE": "-Double Rank",
+  "KEYWORD_TYPE.GENERAL": "General",
+  "KEYWORD_TYPE.FACTION": "Faction",
   "RARITY.COMMON": "Common",
   "RARITY.UNCOMMON": "Uncommon",
   "RARITY.RARE": "Rare",
@@ -848,6 +850,9 @@
     },
       "keyword": {
         "FIELDS": {
+          "keywordType": {
+            "label": "Keyword Type"
+          },
           "group": {
             "label": "Keyword Group"
           }

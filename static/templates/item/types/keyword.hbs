@@ -1,3 +1,13 @@
 <section class="tab {{tab.cssClass}}" data-group="primary" data-tab="{{tab.id}}">
+     <div class="form-group">
+        <label>{{localize "WH.Models.keyword.FIELDS.keywordType.label"}}</label>
+        <div class="form-fields">
+            <select name="system.keywordType">
+                {{selectOptions (config "keywordType") selected=system.keywordType localize=true}}
+            </select>
+        </div>
+    </div>
+
     {{formGroup fields.group value=system.group}}
+
 </section>

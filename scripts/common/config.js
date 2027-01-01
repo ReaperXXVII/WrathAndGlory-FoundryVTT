@@ -219,6 +219,11 @@ WNG.rarityKeyword = {
     "relic-3": "RARITY_KEYWORD.RELIC_3",
 }
 
+WNG.keywordType = {
+    "general": "KEYWORD_TYPE.GENERAL",
+    "faction": "KEYWORD_TYPE.FACTION"
+}
+
 WNG.weaponCategory = {
     "melee" : "CATEGORY.MELEE",
     "ranged" : "CATEGORY.RANGED",

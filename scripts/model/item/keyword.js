@@ -9,6 +9,7 @@ export class KeywordModel extends StandardItemModel
     static defineSchema() 
     {
         let schema = super.defineSchema();
+        schema.keywordType = new fields.StringField({initial: "general"});
         schema.group = new fields.StringField();
         return schema;
     }
