@@ -79,23 +79,25 @@ export class WrathAndGloryItem extends WarhammerItem {
         return this.system.traits.obj;
     }
 
-    hasKeyword(keyword) 
+    hasKeyword(keyword)
     {
-
-        if (typeof keyword == "string")
-        {
-            keyword = [keyword];
-        }
-
-        let keywords = [this.keywords, this.system.factionKeywords]
-            .filter(Boolean)
-            .join(",")
-            .split(",")
-            .map(i => i.trim())
-            .filter(Boolean);
-
-        return keyword.some(k => keywords.includes(k));
+        if (typeof keyword === "string")
+    {
+        keyword = [keyword];
     }
+
+    let keywords = [
+        this.keywords,
+        ...(this.system.keywordItems || []).map(item => item.name)
+    ]
+        .filter(Boolean)
+        .join(",")
+        .split(",")
+        .map(i => i.trim())
+        .filter(Boolean);
+
+    return keyword.some(k => keywords.includes(k));
+}
 
     // TODO move this to model
     async GetArchetypeItems() {

@@ -26,6 +26,8 @@
 
         {{> damage fields=fields.damage.fields damage=source.system.damage}}
         {{> traits}}
+
+        {{> keywords}}
         
         {{#if (eq item.actor.type "vehicle")}}
                 {{formGroup fields.twinned value=system.twinned}}
@@ -34,8 +36,6 @@
         {{#if ownedWeapons.length}}
         {{formGroup fields.combi.fields.id value=system.combi.id choices=ownedWeapons valueAttr="id" labelAttr="name"}}
         {{/if}}
-
-        {{formGroup fields.keywords value=system.keywords}}
 
             <div class="sheet-list">
         <div class="list-header row-content">

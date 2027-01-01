@@ -126,12 +126,28 @@ export default class WnGItemSheet extends WarhammerItemSheetV2
         });
     }
 
-    async _prepareContext(options) 
+    async _prepareContext(options)
     {
         let context = await super._prepareContext(options);
         context.conditions = this.formatConditions();
-        return context;
-    }
+
+        if (this.document.system.keywordReferences)
+        {
+            context.factionKeywordItems =
+                this.document.system.factionKeywordItems.map(item => ({
+                    name: item.name,
+                    uuid: item.uuid
+                }));
+
+            context.generalKeywordItems =
+                this.document.system.generalKeywordItems.map(item => ({
+                name: item.name,
+                uuid: item.uuid
+            }));
+        }
+
+    return context;
+  }
 
     
     formatConditions() 

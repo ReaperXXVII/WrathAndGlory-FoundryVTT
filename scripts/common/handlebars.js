@@ -25,6 +25,7 @@ export const initializeHandlebars = () => {
     physical : "systems/wrath-and-glory/templates/item/partials/physical.hbs",
     traitsMod : "systems/wrath-and-glory/templates/item/partials/traits-mod.hbs",
     traits : "systems/wrath-and-glory/templates/item/partials/traits.hbs",
+    keywords : "systems/wrath-and-glory/templates/item/partials/keywords.hbs",
     damage : "systems/wrath-and-glory/templates/item/partials/damage.hbs",
     combatant : "systems/wrath-and-glory/templates/apps/combatant.hbs"
   })
