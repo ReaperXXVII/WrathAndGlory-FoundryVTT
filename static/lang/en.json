@@ -302,6 +302,7 @@
   "HEADER.UNASSIGNED": "Unassigned",
   "HEADER.MAN": "Man.",
   "HEADER.RARITY": "Rarity",
+  "HEADER.RARITY_KEYWORD": "Rarity Keyword",
   "HEADER.VALUE": "Value",
   "HEADER.MUTATIONS": "Mutations",
   "KEYWORD.NAME": "Name",
