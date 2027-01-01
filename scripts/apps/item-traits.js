@@ -27,15 +27,16 @@ export default class ItemTraits extends WHFormApplication
     };
 
     async _prepareContext() {
-        let existing = this.document._source.system.traits.list.find(t => t.name == i);
-        this.document.update({"system.traits.list": newTraits});
+        let context = await super._prepareContext();
+            context.custom = this.constructCustomString(this.document.system.traits);
         try {
-
             context.traits = Object.keys(this.document.system.traitsAvailable).map(i => {
                 let existing = this.document._source.system.traits.list.find(t => t.name == i)
                 this.document.update({"system.traits.list": newTraits})
+
                 if (this.document.type == "weaponUpgrade" || this.document.type == "ammo")
                 existing = this.document.system.traits.list.find(t => t.name == i && t.type == this.options.type) // Don't include traits from the other type for existing
+
                 return  {
                     display : this.document.system.traitsAvailable[i],
                     key : i,
@@ -50,7 +51,6 @@ export default class ItemTraits extends WHFormApplication
             console.error("Something went wrong when trying to open the traits menu: " + e)
         }
 
-        
         return context;
     }
 
