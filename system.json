@@ -51,6 +51,7 @@
       "ability": {"htmlFields": ["description"]},
       "ammo": {"htmlFields": ["description"]},
       "armour": {"htmlFields": ["description"]},
+      "armourUpgrade": {"htmlFields": ["description"]},
       "ascension": {"htmlFields": ["description"]},
       "augmentic": {"htmlFields": ["description"]},
       "gear": {"htmlFields": ["description"]},

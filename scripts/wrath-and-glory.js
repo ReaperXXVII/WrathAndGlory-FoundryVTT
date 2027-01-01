@@ -1,75 +1,174 @@
+//#region Core System
+
 import { initializeHandlebars } from "./common/handlebars.js";
-import hooks from "./common/hooks.js"
-import RuinGloryCounter from "./apps/counter.js"
-import ItemTraits from "./apps/item-traits.js"
-import WNG from "./common/config.js"
-import WNGUtility from "./common/utility.js"
+import hooks from "./common/hooks.js";
+import WNG from "./common/config.js";
+import WNGUtility from "./common/utility.js";
+import Migration from "./common/migration.js";
+import settings from "./hooks/settings.js";
+import loadEffects from "./loadEffects.js";
+
+//#endregion
+
+
+//#region Applications
+
+import RuinGloryCounter from "./apps/counter.js";
+import ItemTraits from "./apps/item-traits.js";
+import { DataslatePageSheet } from "./apps/dataslate.js";
+import WrathAndGloryActiveEffectConfig from "./apps/effect-config.js";
+
+//#endregion
+
+
+//#region Rolls and Tests
+
+// Core Rolls and Dice
 import { WNGTest, WrathDie, PoolDie } from "./common/tests/test.js";
+
+// Combat Tests
 import WeaponTest from "./common/tests/weapon-test.js";
 import PowerTest from "./common/tests/power-test.js";
+import DeterminationRoll from "./common/tests/determination.js";
+
+// Character Tests
 import CorruptionTest from "./common/tests/corruption-test.js";
 import MutationTest from "./common/tests/mutation-test.js";
 import ResolveTest from "./common/tests/resolve-test.js";
-import DeterminationRoll from "./common/tests/determination.js";
 import StealthRoll from "./common/tests/stealth.js";
+
+// Abilities
 import AbilityUse from "./common/tests/ability-use.js";
 import AbilityRoll from "./common/tests/ability-roll.js";
-import Migration from "./common/migration.js"
+
+//#endregion
+
+
+//#region Combat
+
 import { WrathAndGloryCombat, WrathAndGloryCombatant } from "./common/combat.js";
 import WrathAndGloryCombatTracker from "./apps/combat-tracker.js";
 import { WrathAndGloryOptionalCombat } from "./common/combat-optional.js";
-import settings from "./hooks/settings.js";
-import { AgentModel } from "./model/actor/agent.js"
-import { ThreatModel } from "./model/actor/threat.js";
-import { VehicleModel } from "./model/actor/vehicle.js";
+
+//#endregion
+
+
+//#region Document Classes
+
 import { WrathAndGloryActor } from "./document/actor.js";
 import { WrathAndGloryItem } from "./document/item.js";
 import WrathAndGloryEffect from "./document/effect.js";
-import { DataslatePageSheet } from "./apps/dataslate.js";
-import { AbilityModel } from "./model/item/ability.js";
-import { AmmoModel } from "./model/item/ammo.js";
+import { WnGChatMessage } from "./document/message.js";
+
+//#endregion
+
+
+//#region Actor Models
+
+import { AgentModel } from "./model/actor/agent.js";
+import { ThreatModel } from "./model/actor/threat.js";
+import { VehicleModel } from "./model/actor/vehicle.js";
+
+//#endregion
+
+
+//#region Item Models
+
+// Armour
 import { ArmourModel } from "./model/item/armour.js";
-import { AscensionModel } from "./model/item/ascension.js";
-import { AugmeticModel } from "./model/item/augmetic.js";
-import { GearModel } from "./model/item/gear.js";
-import { KeywordModel } from "./model/item/keyword.js";
-import { MemorableInjuryModel } from "./model/item/memorableInjury.js";
-import { MutationModel } from "./model/item/mutation.js";
-import { PsychicPowerModel } from "./model/item/psychicPower.js";
-import { SpeciesModel } from "./model/item/species.js";
-import { TalentModel } from "./model/item/talent.js";
-import { TraumaticInjuryModel } from "./model/item/traumaticInjury.js";
+import { ArmourUpgradeModel } from "./model/item/armourUpgrade.js";
+
+// Weapons and Ammunition
 import { WeaponModel } from "./model/item/weapon.js";
 import { WeaponUpgradeModel } from "./model/item/weaponUpgrade.js";
+import { AmmoModel } from "./model/item/ammo.js";
+
+// Equipment
+import { GearModel } from "./model/item/gear.js";
+import { AugmeticModel } from "./model/item/augmetic.js";
+
+// Character Development
 import { ArchetypeModel } from "./model/item/archetype.js";
+import { AscensionModel } from "./model/item/ascension.js";
+import { SpeciesModel } from "./model/item/species.js";
 import { FactionModel } from "./model/item/faction.js";
+
+// Abilities and Talents
+import { AbilityModel } from "./model/item/ability.js";
+import { TalentModel } from "./model/item/talent.js";
+import { PsychicPowerModel } from "./model/item/psychicPower.js";
+
+// Injuries and Mutations
+import { MemorableInjuryModel } from "./model/item/memorableInjury.js";
+import { TraumaticInjuryModel } from "./model/item/traumaticInjury.js";
+import { MutationModel } from "./model/item/mutation.js";
+
+// Keywords
+import { KeywordModel } from "./model/item/keyword.js";
+
+//#endregion
+
+
+//#region Effect Models
+
 import { WrathAndGloryActiveEffectModel } from "./model/effect/effect.js";
-import WrathAndGloryActiveEffectConfig from "./apps/effect-config.js";
-import loadEffects from "./loadEffects.js";
+
+//#endregion
+
+
+//#region Message Models
+
+import { WrathAndGloryTestMessageModel } from "./model/message/test.js";
+import { WrathAndGloryDamageMessageModel } from "./model/message/damage.js";
+import { PostedItemMessageModel } from "./model/message/item.js";
+
+//#endregion
+
+
+//#region Actor Sheets
+
 import { AgentSheet } from "./sheet/actor/agent.js";
 import { ThreatSheet } from "./sheet/actor/threat.js";
 import { VehicleSheet } from "./sheet/actor/vehicle.js";
-import AbilitySheet from "./sheet/item/types/ability.js";
-import AmmoSheet from "./sheet/item/types/ammo.js";
-import ArchetypeSheet from "./sheet/item/types/archetype.js";
+
+//#endregion
+
+
+//#region Item Sheets
+
+// Armour
 import ArmourSheet from "./sheet/item/types/armour.js";
-import AscensionSheet from "./sheet/item/types/ascension.js";
-import AugmeticSheet from "./sheet/item/types/augmetic.js";
+import ArmourUpgradeSheet from "./sheet/item/types/armourUpgrade.js";
+
+// Weapons and Ammunition
+import WeaponSheet from "./sheet/item/types/weapon.js";
+import WeaponUpgradeSheet from "./sheet/item/types/weaponUpgrade.js";
+import AmmoSheet from "./sheet/item/types/ammo.js";
+
+// Equipment
 import GearSheet from "./sheet/item/types/gear.js";
-import KeywordSheet from "./sheet/item/types/keyword.js";
+import AugmeticSheet from "./sheet/item/types/augmetic.js";
+
+// Character Development
+import ArchetypeSheet from "./sheet/item/types/archetype.js";
+import AscensionSheet from "./sheet/item/types/ascension.js";
+import SpeciesSheet from "./sheet/item/types/species.js";
+import FactionSheet from "./sheet/item/types/faction.js";
+
+// Abilities and Talents
+import AbilitySheet from "./sheet/item/types/ability.js";
+import TalentSheet from "./sheet/item/types/talent.js";
+import PsychicPowerSheet from "./sheet/item/types/power.js";
+
+// Injuries and Mutations
 import MemorableInjurySheet from "./sheet/item/types/memorableInjury.js";
 import TraumaticInjurySheet from "./sheet/item/types/traumaticInjury.js";
 import MutationSheet from "./sheet/item/types/mutation.js";
-import SpeciesSheet from "./sheet/item/types/species.js";
-import TalentSheet from "./sheet/item/types/talent.js";
-import WeaponUpgradeSheet from "./sheet/item/types/weaponUpgrade.js";
-import WeaponSheet from "./sheet/item/types/weapon.js";
-import FactionSheet from "./sheet/item/types/faction.js";
-import PsychicPowerSheet from "./sheet/item/types/power.js";
-import { WrathAndGloryTestMessageModel } from "./model/message/test.js";
-import { WrathAndGloryDamageMessageModel } from "./model/message/damage.js";
-import { WnGChatMessage } from "./document/message.js";
-import { PostedItemMessageModel } from "./model/message/item.js";
+
+// Keywords
+import KeywordSheet from "./sheet/item/types/keyword.js";
+
+//#endregion
 
 Hooks.once("init", () => {
 
@@ -108,6 +207,7 @@ Hooks.once("init", () => {
   sheetConfig.registerSheet(CONFIG.Item.documentClass, "wrath-and-glory", SpeciesSheet, {types : ["species"], makeDefault : true});
   sheetConfig.registerSheet(CONFIG.Item.documentClass, "wrath-and-glory", TalentSheet, {types : ["talent"], makeDefault : true});
   sheetConfig.registerSheet(CONFIG.Item.documentClass, "wrath-and-glory", WeaponUpgradeSheet, {types : ["weaponUpgrade"], makeDefault : true});
+  sheetConfig.registerSheet(CONFIG.Item.documentClass, "wrath-and-glory", ArmourUpgradeSheet, {types : ["armourUpgrade"], makeDefault : true});
   sheetConfig.registerSheet(CONFIG.Item.documentClass, "wrath-and-glory", WeaponSheet, {types : ["weapon"], makeDefault : true});
   sheetConfig.registerSheet(CONFIG.Item.documentClass, "wrath-and-glory", FactionSheet, {types : ["faction"], makeDefault : true});
   sheetConfig.registerSheet(CONFIG.Item.documentClass, "wrath-and-glory", PsychicPowerSheet, {types : ["psychicPower"], makeDefault : true});
@@ -141,6 +241,7 @@ Hooks.once("init", () => {
   CONFIG.Item.dataModels["traumaticInjury"] = TraumaticInjuryModel
   CONFIG.Item.dataModels["weapon"] = WeaponModel
   CONFIG.Item.dataModels["weaponUpgrade"] = WeaponUpgradeModel
+  CONFIG.Item.dataModels["armourUpgrade"] = ArmourUpgradeModel
   CONFIG.Item.dataModels["archetype"] = ArchetypeModel
   CONFIG.Item.dataModels["species"] = SpeciesModel
   CONFIG.Item.dataModels["faction"] = FactionModel
@@ -213,6 +314,8 @@ Hooks.on("preCreateItem", (item, data) => {
             img = "systems/wrath-and-glory/assets/icons/gear/augmentic.webp";
         if (item.type == "weaponUpgrade")
             img = "systems/wrath-and-glory/assets/icons/gear/gear.webp";
+          if (item.type == "armourUpgrade")
+            img = "systems/wrath-and-glory/assets/icons/gear/armour.webp";
         if (item.type == "psychicPower")
             img = "systems/wrath-and-glory/assets/icons/abilities/ability-ruin.webp";
         if (item.type == "spell")

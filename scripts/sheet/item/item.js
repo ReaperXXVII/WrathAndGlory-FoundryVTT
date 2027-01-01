@@ -193,7 +193,7 @@ export default class WnGItemSheet extends WarhammerItemSheetV2
 
     static _onEditTraits(ev, target) 
     {
-      if (this.item.type == "weaponUpgrade" || this.item.type == "ammo")
+      if (["weaponUpgrade", "armourUpgrade", "ammo"].includes(this.item.type))
         {
           let type = target.dataset.type;
           new ItemTraits(this.item, {type}).render(true)

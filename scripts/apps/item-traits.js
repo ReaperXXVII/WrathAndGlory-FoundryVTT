@@ -33,7 +33,7 @@ export default class ItemTraits extends WHFormApplication
             context.traits = Object.keys(this.document.system.traitsAvailable).map(i => {
                 let existing = this.document._source.system.traits.list.find(t => t.name == i)
 
-                if (this.document.type == "weaponUpgrade" || this.document.type == "ammo")
+                if (["weaponUpgrade", "armourUpgrade", "ammo"].includes(this.document.type))
                 existing = this.document.system.traits.list.find(t => t.name == i && t.type == this.options.type) // Don't include traits from the other type for existing
 
                 return  {
@@ -55,7 +55,7 @@ export default class ItemTraits extends WHFormApplication
     static submit(event, form, formData)
     {
         let newTraits = []
-        if (this.document.type == "weaponUpgrade" || this.document.type == "ammo")
+        if (["weaponUpgrade", "armourUpgrade", "ammo"].includes(this.document.type))
         {
             newTraits = this.document.system.traits.list.filter(i => i.type != this.options.type) // Retain traits from the other type
         }
