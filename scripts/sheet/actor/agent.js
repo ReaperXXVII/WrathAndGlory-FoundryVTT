@@ -47,7 +47,7 @@ export class AgentSheet extends StandardActorSheet {
           group: "primary",
           label: "TAB.GEAR",
         },
-        notes: {
+        advancement: {
           id: "advancement",
           group: "primary",
           label: "TAB.ADVANCEMENT",
@@ -132,6 +132,47 @@ export class AgentSheet extends StandardActorSheet {
                 signal: this._xpSpentListeners.signal
             });
         }
+    }
+
+    //#region Advancement Context
+
+        async _prepareContext(options)
+    {
+        let context = await super._prepareContext(options);
+
+        this._attributeAndSkillTooltips(context);
+
+        context.experienceRows = [
+            {
+               label: "RESOURCE.EXPERIENCE",
+               path: "system.experience",
+               data: this.actor.system.experience
+            },
+            {
+               label: "RESOURCE.TRAINING_EXPERIENCE",
+               path: "system.trainingExperience",
+               data: this.actor.system.trainingExperience
+            }
+        ];
+
+        context.archetypeRows = Array.from({length: 5}, (_, i) => {
+
+            const tier = i + 1;
+
+            const item = this.actor.itemTypes.archetype.find(
+                a => a.system.tier === tier
+            );
+
+            return {
+                tier: tier,
+                id: item?.id,
+                name: item?.name ?? "",
+                cost: item?.system.cost ?? "",
+                locked: tier > this.actor.system.advances.tier
+            };
+        });
+
+        return context;
     }
 
     //#endregion
