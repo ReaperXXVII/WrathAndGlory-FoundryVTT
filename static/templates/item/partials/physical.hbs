@@ -1,7 +1,29 @@
+        {{#unless hideQuantity}}
+            {{formGroup fields.quantity value=system.quantity}}
+        {{/unless}}
         <div class="flexrow">
             {{#unless hideQuantity}}
                 {{formGroup fields.quantity value=system.quantity }}
             {{/unless}}
+            <div class="flexrow">
                 {{formGroup fields.value value=system.value}}
-                {{formGroup fields.rarity value=system.rarity choices=(config "rarity")}}
+                <div class="form-group">
+                    <label>{{localize "HEADER.RARITY"}}</label>
+                    <div class="form-fields">
+                        <select name="system.rarity">
+                            {{selectOptions (config "rarity") selected=system.rarity localize=true}}
+                        </select>
+                    </div>
+                </div>
+            </div>
         </div>
+
+        <div class="form-group">
+            <label>{{localize "HEADER.RARITY_KEYWORD"}}</label>
+            <div class="form-fields">
+                <select name="system.rarityKeyword">
+                    {{selectOptions (config "rarityKeyword") selected=system.rarityKeyword localize=true}}
+                </select>
+            </div>
+        </div>
+    </div>

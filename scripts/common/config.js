@@ -193,6 +193,17 @@ WNG.rarity = {
   "unique": "RARITY.UNIQUE",
 }
 
+WNG.rarityRating = {
+    "primitive": "RARITY_RATING.PRIMITIVE",
+    "unrestricted": "RARITY_RATING.UNRESTRICTED",
+    "restricted-1": "RARITY_RATING.RESTRICTED_1",
+    "restricted-2": "RARITY_RATING.RESTRICTED_2",
+    "restricted-3": "RARITY_RATING.RESTRICTED_3",
+    "relic-1": "RARITY_RATING.RELIC_1",
+    "relic-2": "RARITY_RATING.RELIC_2",
+    "relic-3": "RARITY_RATING.RELIC_3",
+}
+
 WNG.weaponCategory = {
     "melee" : "CATEGORY.MELEE",
     "ranged" : "CATEGORY.RANGED",
