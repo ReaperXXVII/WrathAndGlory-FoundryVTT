@@ -4,7 +4,9 @@
         {{localize "ARMOUR.CATEGORY"}}
     </label>
     <div class="form-fields" style="flex: 1;">
-        {{formInput fields.category value=system.category choices=(config "armourCategory")}}
+        <select name="system.category">
+                {{selectOptions (config "armourCategory") selected=system.category localize=true}}
+        </select>
     </div>
 </div>
         {{> physical hideQuantity=true}}
