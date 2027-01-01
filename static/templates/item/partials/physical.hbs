@@ -1,10 +1,7 @@
         {{#unless hideQuantity}}
             {{formGroup fields.quantity value=system.quantity}}
         {{/unless}}
-        <div class="flexrow">
-            {{#unless hideQuantity}}
-                {{formGroup fields.quantity value=system.quantity }}
-            {{/unless}}
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;">
             <div class="flexrow">
                 {{formGroup fields.value value=system.value}}
                 <div class="form-group">
