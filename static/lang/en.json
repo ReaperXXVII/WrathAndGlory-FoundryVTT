@@ -698,6 +698,9 @@
       },
       "armour": {
         "FIELDS": {
+          "layer": {
+           "label": "Layer"
+          },
           "encumbrance": {
             "label": "Encumbrance"
           },

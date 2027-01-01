@@ -132,7 +132,7 @@ WNG.vehicleTraits = {
 WNG.armourTraitHasRating = {
     "armourHeavy": true,
     "bulk": true,
-    "cumbersome": false,
+    "cumbersome": true,
     "ereWeGo": false,
     "invulnerable": false,
     "powerField": false,

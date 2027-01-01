@@ -19,6 +19,7 @@ export class ArmourModel extends EquippedItemModel
         schema.rating = new fields.NumberField({min : 0});
         schema.base = new fields.NumberField({min : 0});
         schema.encumbrance = new fields.NumberField({initial: 0, min: 0});
+        schema.layer = new fields.NumberField({initial: 0, min: 0});
         schema.flex = new fields.NumberField({initial: 0, min: 0});
         schema.traits = new fields.EmbeddedDataField(TraitsModel);
         schema.invulnerable = new fields.BooleanField({});
@@ -27,6 +28,14 @@ export class ArmourModel extends EquippedItemModel
 
     get heavy() {
         return Number(this.traits.has("armourHeavy")?.rating) || 0;
+    }
+
+    get layer() {
+        return Number(this.traits.has("layer")?.rating) || 0;
+    }
+
+    get cumbersome() {
+        return Number(this.traits.has("cumbersome")?.rating) || 0;
     }
 
     getOtherEffects()

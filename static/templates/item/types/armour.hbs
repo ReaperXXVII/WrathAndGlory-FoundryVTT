@@ -25,6 +25,29 @@
             {{formGroup fields.flex value=system.flex}}
 
         </div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;">
+
+             <div class="form-group">
+                 <label>{{localize "TRAIT.Bulk"}}</label>
+                <div class="form-fields">
+                    <input type="number" value="{{system.bulk}}" readonly>
+                </div>
+            </div>
+
+            {{formGroup fields.layer value=system.layer}}
+
+            <div class="form-group">
+                <label>{{localize "TRAIT.Cumbersome"}}</label>
+                <div class="form-fields">
+                    <input type="number" value="{{system.cumbersome}}" readonly>
+                </div>
+            </div>
+        </div>
+
+<div class="flexrow">
+    {{formGroup fields.rating value=source.system.rating}}
+</div>
+
 
         <div class="flexrow">
             {{formGroup fields.rating value=source.system.rating}}
