@@ -143,17 +143,19 @@ export class AgentSheet extends StandardActorSheet {
         this._attributeAndSkillTooltips(context);
 
         context.experienceRows = [
-            {
-               label: "RESOURCE.EXPERIENCE",
-               path: "system.experience",
-               data: this.actor.system.experience
-            },
-            {
-               label: "RESOURCE.TRAINING_EXPERIENCE",
-               path: "system.trainingExperience",
-               data: this.actor.system.trainingExperience
-            }
-        ];
+        {
+            label: "RESOURCE.EXPERIENCE",
+            path: "system.experience",
+            data: this.actor.system.experience,
+            spentTooltip: this._getXPSpentTooltip("experience")
+        },
+        {
+            label: "RESOURCE.TRAINING_EXPERIENCE",
+            path: "system.trainingExperience",
+            data: this.actor.system.trainingExperience,
+            spentTooltip: this._getXPSpentTooltip("trainingExperience")
+        }
+    ];
 
         context.archetypeRows = Array.from({length: 5}, (_, i) => {
 
@@ -174,8 +176,126 @@ export class AgentSheet extends StandardActorSheet {
 
         return context;
     }
+    //#endregion
+
+_getXPSpentTooltip(key)
+{
+    const resource = this.actor.system[key];
+
+    const entries = [];
+
+    const localize = label => game.i18n.localize(label);
+
+    const addCost = (label, cost) => {
+
+        cost = Number(cost ?? 0);
+
+        if (Number.isFinite(cost) && cost !== 0)
+        {
+            entries.push({label, cost});
+        }
+    };
+
+    //#region Automatic Experience Costs
+
+    if (key === "experience")
+    {
+        // Attribute Costs
+
+        for (const [id, label] of Object.entries(game.wng.config.attributes))
+        {
+            addCost(
+                localize(label),
+                this.actor.system.attributes[id]?.cost
+            );
+        }
+
+        // Skill Costs
+
+        for (const [id, label] of Object.entries(game.wng.config.skills))
+        {
+            addCost(
+                localize(label),
+                this.actor.system.skills[id]?.cost
+            );
+        }
+
+        // Item Costs
+
+        const itemTypes = [
+            "talent",
+            "psychicPower",
+            "archetype",
+            "ability",
+            "ascension"
+        ];
+
+        for (const type of itemTypes)
+        {
+            for (const item of this.actor.itemTypes[type] ?? [])
+            {
+                addCost(
+                    `${localize(`TYPES.Item.${type}`)}: ${item.name}`,
+                    item.cost
+                );
+            }
+        }
+    }
 
     //#endregion
+
+    //#region Manual Adjustment
+
+    const manualSpent = Number(
+        this.actor._source.system[key]?.spent ?? 0
+    );
+
+    const listedCosts = entries.reduce(
+        (sum, entry) => sum + entry.cost,
+        0
+    );
+
+    const otherCosts =
+        resource.spent - manualSpent - listedCosts;
+
+    addCost(
+        localize("XP.OTHER_COSTS"),
+        otherCosts
+    );
+
+    addCost(
+        localize("XP.MANUAL_ADJUSTMENT"),
+        manualSpent
+    );
+
+    //#endregion
+
+    //#region Tooltip
+
+    if (!entries.length)
+        return "";
+
+    const escapeHTML = value => String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+    const list = entries.map(({label, cost}) =>
+
+        `<li>${escapeHTML(label)}: ${cost > 0 ? "+" : ""}${cost} XP</li>`
+
+    ).join("");
+
+    return `
+        <strong>
+            ${escapeHTML(localize("HEADER.SPENT"))}:
+            ${resource.spent} XP
+        </strong>
+        <ul>${list}</ul>
+    `;
+
+    //#endregion
+}
 
       _attributeAndSkillTooltips(context) {
 

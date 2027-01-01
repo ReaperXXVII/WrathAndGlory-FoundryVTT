@@ -269,6 +269,8 @@
   "HEADER.COST": "Cost",
   "HEADER.CURRENT": "Current",
   "HEADER.SPENT": "Spent",
+  "XP.MANUAL_ADJUSTMENT": "Manual Adjustment",
+  "XP.OTHER_COSTS": "Other XP Costs",
   "HEADER.TOTAL": "Total",
   "HEADER.DEFENCE": "Defence",
   "HEADER.DEF": "Def.",

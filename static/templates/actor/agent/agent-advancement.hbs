@@ -87,12 +87,17 @@
 
             {{!-- Spent XP: Editable --}}
 
-            <div class="field" style="grid-column: 7 / span 3">
-                <input type="number"
-                       data-xp-spent="{{row.path}}"
-                       value="{{row.data.spent}}"
-                       min="0">
-            </div>
+        <div class="field"
+            style="grid-column: 7 / span 3"
+            data-tooltip="{{row.spentTooltip}}"
+            data-tooltip-direction="LEFT">
+
+            <input type="number"
+                data-xp-spent="{{row.path}}"
+                value="{{row.data.spent}}"
+                min="0">
+
+        </div>
 
 
             {{!-- Total Remaining XP: Read Only --}}
