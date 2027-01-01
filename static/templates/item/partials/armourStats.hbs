@@ -1,0 +1,58 @@
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;">
+
+    {{#if upgrade}}
+        {{formGroup fields.modifiers.fields.encumbrance
+            value=system.modifiers.encumbrance
+            label="Encumbrance"}}
+    {{else}}
+        {{formGroup fields.encumbrance value=system.encumbrance}}
+    {{/if}}
+
+    <div class="form-group">
+        <label>{{localize "TRAIT.Heavy"}}</label>
+        <div class="form-fields">
+            <input type="text"
+                value="{{#if upgrade}}{{system.heavyModifier}}{{else}}{{system.heavy}}{{/if}}"
+                readonly>
+        </div>
+    </div>
+
+    {{#if upgrade}}
+        {{formGroup fields.modifiers.fields.flex
+            value=system.modifiers.flex
+            label="Flex"}}
+    {{else}}
+        {{formGroup fields.flex value=system.flex}}
+    {{/if}}
+
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;">
+
+    <div class="form-group">
+        <label>{{localize "TRAIT.Bulk"}}</label>
+        <div class="form-fields">
+            <input type="text"
+                value="{{#if upgrade}}{{system.bulkModifier}}{{else}}{{system.bulk}}{{/if}}"
+                readonly>
+        </div>
+    </div>
+
+    {{#if upgrade}}
+        {{formGroup fields.modifiers.fields.layer
+            value=system.modifiers.layer
+            label="Layer"}}
+    {{else}}
+        {{formGroup fields.layer value=system.layer}}
+    {{/if}}
+
+    <div class="form-group">
+        <label>{{localize "TRAIT.Cumbersome"}}</label>
+        <div class="form-fields">
+            <input type="text"
+                value="{{#if upgrade}}{{system.cumbersomeModifier}}{{else}}{{system.cumbersome}}{{/if}}"
+                readonly>
+        </div>
+    </div>
+
+</div>
