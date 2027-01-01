@@ -1,26 +1,27 @@
-        {{#unless hideQuantity}}
-            {{formGroup fields.quantity value=system.quantity}}
-        {{/unless}}
-        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;">
-            <div class="flexrow">
-                {{formGroup fields.value value=system.value}}
-                <div class="form-group">
-                    <label>{{localize "HEADER.RARITY"}}</label>
-                    <div class="form-fields">
-                        <select name="system.rarity">
-                            {{selectOptions (config "rarity") selected=system.rarity localize=true}}
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </div>
+{{#unless hideQuantity}}
+    {{formGroup fields.quantity value=system.quantity}}
+{{/unless}}
 
-        <div class="form-group">
-            <label>{{localize "HEADER.RARITY_KEYWORD"}}</label>
-            <div class="form-fields">
-                <select name="system.rarityKeyword">
-                    {{selectOptions (config "rarityKeyword") selected=system.rarityKeyword localize=true}}
-                </select>
-            </div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;">
+
+    {{formGroup fields.value value=system.value}}
+
+    <div class="form-group">
+        <label>{{localize "HEADER.RARITY"}}</label>
+        <div class="form-fields">
+            <select name="system.rarity">
+                {{selectOptions (config "rarity") selected=system.rarity localize=true}}
+            </select>
         </div>
     </div>
+
+    <div class="form-group">
+        <label>{{localize "HEADER.RARITY_KEYWORD"}}</label>
+        <div class="form-fields">
+            <select name="system.rarityKeyword">
+                {{selectOptions (config "rarityKeyword") selected=system.rarityKeyword localize=true}}
+            </select>
+        </div>
+    </div>
+
+</div>
