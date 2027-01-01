@@ -1,105 +1,130 @@
-import { EquippedItemModel } from "./components/equipped";
-import { TraitsModel } from "./components/traits";
+import WnGItemSheet from "../item"
 
-let fields = foundry.data.fields;
+export default class ArmourSheet extends WnGItemSheet {
 
-export class ArmourModel extends EquippedItemModel
-{
-    static LOCALIZATION_PREFIXES = ["WH.Models.armour", "WH.Components.physical"];
-    
-    get traitsAvailable()
+    static type = "armour"
+
+    //#region Sheet Configuration
+
+    static DEFAULT_OPTIONS = {
+        classes: [this.type],
+        actions: {
+            openUpgradeReference: this._onOpenUpgradeReference,
+            removeUpgradeReference: this._onRemoveUpgradeReference
+        }
+    }
+
+    static PARTS = {
+        header: {
+            scrollable: [""],
+            template: "systems/wrath-and-glory/templates/item/item-header.hbs",
+            classes: ["sheet-header"]
+        },
+        tabs: {
+            scrollable: [""],
+            template: "templates/generic/tab-navigation.hbs"
+        },
+        description: {
+            scrollable: [""],
+            template: "systems/wrath-and-glory/templates/item/item-description.hbs"
+        },
+        stats: {
+            scrollable: [""],
+            template: `systems/wrath-and-glory/templates/item/types/${this.type}.hbs`
+        },
+        effects: {
+            scrollable: [""],
+            template: "systems/wrath-and-glory/templates/item/item-effects.hbs"
+        }
+    }
+
+    //#endregion
+
+
+    //#region Sheet Context
+
+    async _prepareContext(options)
     {
-        return game.wng.config.armourTraits;
+        let context = await super._prepareContext(options);
+
+        context.canEditArmourUpgrades = this.document.isOwner;
+
+        context.installedUpgradeItems =
+            this.document.system.upgradeReferences.map(uuid => {
+
+                let item = this.document.system.upgradeItems.find(
+                    i => i.uuid === uuid
+                );
+
+                return {
+                    name: item?.name ?? "Missing Upgrade",
+                    uuid: uuid
+                };
+            });
+
+        return context;
     }
 
-    static defineSchema() 
+    //#endregion
+
+
+    //#region Drag and Drop
+
+    async _onDropItem(data, ev)
     {
-        let schema = super.defineSchema();
-        schema.category = new fields.StringField({initial: "armour"});
-        const proficiencyChoices = {
-            0: "PROFICIENCY.NONE",
-            1: "PROFICIENCY.SINGLE",
-            2: "PROFICIENCY.DOUBLE"
-        };
+        let item = await Item.implementation.fromDropData(data);
 
-        schema.rating = new fields.NumberField({
-            initial: 0, min: 0, nullable: false
+        if (item?.type !== "armourUpgrade")
+            return super._onDropItem(data, ev);
+
+        if (!this.document.isOwner)
+            return;
+
+        if (game.items.get(item.id)?.uuid !== item.uuid)
+        {
+            ui.notifications.warn(
+                "Import the Armour Upgrade into the world first."
+            );
+            return;
+        }
+
+        let references = this.document.system.upgradeReferences;
+
+        if (references.includes(item.uuid))
+            return;
+
+        return this.document.update({
+            "system.upgradeReferences": [...references, item.uuid]
         });
-
-        schema.ratingBonus = new fields.NumberField({
-            initial: 0, nullable: false
-        });
-
-        schema.ratingProficiency = new fields.NumberField({
-            initial: 0, nullable: false, choices: proficiencyChoices
-        });
-
-        schema.dodgePenalty = new fields.SchemaField({
-            base: new fields.NumberField({
-                initial: 0, min: 0, nullable: false
-            }),
-            bonus: new fields.NumberField({
-                initial: 0, nullable: false
-            }),
-            proficiency: new fields.NumberField({
-                initial: 0, nullable: false, choices: proficiencyChoices
-            })
-        });
-        schema.base = new fields.NumberField({min : 0});
-        schema.encumbrance = new fields.NumberField({initial: 0, min: 0});
-        schema.layer = new fields.NumberField({initial: 0, min: 0});
-        schema.flex = new fields.NumberField({initial: 0, min: 0});
-        schema.traits = new fields.EmbeddedDataField(TraitsModel);
-        return schema;
     }
 
-    get ratingTotal() {
-        const prof = this.parent.actor?.getProficiencyBonus(
-            this.ratingProficiency
-        ) ?? 0;
+    //#endregion
 
-        return this.rating + this.ratingBonus + prof;
-    }
 
-    get dodgePenaltyTotal() {
-        const prof = this.parent.actor?.getProficiencyBonus(
-            this.dodgePenalty.proficiency
-        ) ?? 0;
+    //#region Upgrade Actions
 
-        return this.dodgePenalty.base + this.dodgePenalty.bonus + prof;
-    }
-
-    get heavy() {
-        return Number(this.traits.has("armourHeavy")?.rating) || 0;
-    }
-
-    get bulk() {
-        return Number(this.traits.has("bulk")?.rating) || 0;
-    }
-
-    get cumbersome() {
-        return Number(this.traits.has("cumbersome")?.rating) || 0;
-    }
-
-    getOtherEffects()
+    static async _onOpenUpgradeReference(ev, target)
     {
-        return super.getOtherEffects().concat(this.traits.effects);
+        let item = await fromUuid(target.dataset.upgradeUuid);
+
+        if (item?.type === "armourUpgrade")
+            item.sheet.render(true);
     }
 
-    async toEmbed(config, options)
+    static async _onRemoveUpgradeReference(ev, target)
     {
-        let html = `
-        <h4>@UUID[${this.parent.uuid}]{${this.parent.name}}</h4>
-        ${this.description}
-        <p><strong>Value</strong>: ${this.value}</p>
-        <p><strong>Rarity</strong>: ${this.Rarity}</p>
-        <p><strong>Keywords</strong>: ${this.keywords.split(",").map(i => `<a class="keyword">${i.trim()}</a>`).join(", ")}</p>
-        `;
-    
-        let div = document.createElement("div");
-        div.style = config.style;
-        div.innerHTML = await foundry.applications.ux.TextEditor.implementation.enrichHTML(`<div style="${config.style || ""}">${html}</div>`, {relativeTo : this, async: true, secrets : options.secrets})
-        return div;
+        if (!this.document.isOwner)
+            return;
+
+        let uuid = target.dataset.upgradeUuid;
+
+        return this.document.update({
+            "system.upgradeReferences":
+                this.document.system.upgradeReferences.filter(
+                    reference => reference !== uuid
+                )
+        });
     }
 
+    //#endregion
 }

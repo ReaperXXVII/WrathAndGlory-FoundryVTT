@@ -1,0 +1,28 @@
+<div class="form-group stacked">
+
+    <label>{{localize "HEADER.UPGRADES"}}</label>
+
+    <div class="form-fields"
+         style="min-height: 2rem; flex-wrap: wrap; gap: 0.5rem;">
+
+        {{#each installedUpgradeItems}}
+
+            <span>
+                <a data-action="openUpgradeReference"
+                   data-upgrade-uuid="{{this.uuid}}">
+                    {{this.name}}
+                </a>
+
+                {{#if ../canEditArmourUpgrades}}
+                    <a data-action="removeUpgradeReference"
+                       data-upgrade-uuid="{{this.uuid}}">
+                        <i class="fas fa-times"></i>
+                    </a>
+                {{/if}}
+            </span>
+
+        {{/each}}
+
+    </div>
+
+</div>

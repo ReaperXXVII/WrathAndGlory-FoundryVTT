@@ -31,4 +31,43 @@ export class ArmourUpgradeModel extends PhysicalItemModel
 
         return schema;
     }
+    getTraitModifier(name)
+{
+    let total = 0;
+
+    for (let trait of this.traits.list.filter(t => t.name === name))
+    {
+        const rating = Number(trait.rating);
+
+        if (trait.type === "remove" &&
+            (!trait.rating || !Number.isFinite(rating)))
+        {
+            return "Remove";
+        }
+
+        if (Number.isFinite(rating))
+        {
+            total += trait.type === "remove"
+                ? -rating
+                : rating;
+        }
+    }
+
+    return total > 0 ? `+${total}` : String(total);
+}
+
+get heavyModifier()
+{
+    return this.getTraitModifier("armourHeavy");
+}
+
+get bulkModifier()
+{
+    return this.getTraitModifier("bulk");
+}
+
+get cumbersomeModifier()
+{
+    return this.getTraitModifier("cumbersome");
+}
 }
