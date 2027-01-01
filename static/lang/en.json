@@ -740,7 +740,7 @@
             "label": "Influence"
           },
           "keywords": {
-            "label": "Keywords"
+            "label": "General Keywords"
           }
         }
       },
@@ -750,14 +750,14 @@
             "label": "Requirements"
           },
           "keywords": {
-            "label": "Keywords"
+            "label": "General Keywords"
           }
         }
       },
       "gear": {
         "FIELDS": {
           "keywords": {
-            "label": "Keywords"
+            "label": "General Keywords"
           }
         }
       },
@@ -883,7 +883,7 @@
             "label": "Value"
           },
           "keywords": {
-            "label": "Keywords"
+            "label": "General Keywords"
           },
           "rarity": {
             "label": "Rarity"

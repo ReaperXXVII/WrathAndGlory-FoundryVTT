@@ -87,7 +87,12 @@ export class WrathAndGloryItem extends WarhammerItem {
             keyword = [keyword];
         }
 
-        let keywords = this.keywords.split(",").map(i => i.trim());
+        let keywords = [this.keywords, this.system.factionKeywords]
+            .filter(Boolean)
+            .join(",")
+            .split(",")
+            .map(i => i.trim())
+            .filter(Boolean);
 
         return keyword.some(k => keywords.includes(k));
     }

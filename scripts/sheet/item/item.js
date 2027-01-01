@@ -99,8 +99,32 @@ export default class WnGItemSheet extends WarhammerItemSheetV2
 
     async _onDropItem(data, ev)
     {
-    }
+        let item = await Item.implementation.fromDropData(data);
 
+        if (item?.type !== "keyword")
+          return;
+
+        if (!this.document.isOwner)
+          return;
+
+        if (!Array.isArray(this.document.system.keywordReferences))
+          return;
+
+        if (game.items.get(item.id)?.uuid !== item.uuid)
+        {
+          ui.notifications.warn("Import the Keyword into the world first.");
+          return;
+        }
+
+        let references = this.document.system.keywordReferences;
+
+        if (references.includes(item.uuid))
+          return;
+
+        return this.document.update({
+          "system.keywordReferences": [...references, item.uuid]
+        });
+    }
 
     async _prepareContext(options) 
     {
