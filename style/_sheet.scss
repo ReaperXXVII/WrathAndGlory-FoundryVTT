@@ -106,3 +106,48 @@
     }
 
 }
+
+
+.application.wrath-and-glory.sheet {
+
+    .window-content:has(> .tab.active > .editor-section) {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .tab.active:has(> .editor-section) {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+
+        > :not(.editor-section) {
+            flex: 0 0 auto;
+        }
+
+        > .editor-section {
+            display: flex;
+            flex-direction: column;
+            flex: 1 0 10rem;
+            min-height: 10rem;
+
+            prose-mirror,
+            .editor,
+            .editor-container {
+                display: flex;
+                flex-direction: column;
+                flex: 1 1 0;
+                min-height: 0;
+            }
+
+            .editor-content,
+            .ProseMirror {
+                flex: 1 1 0;
+                min-height: 0;
+                overflow-y: auto;
+            }
+        }
+    }
+}
