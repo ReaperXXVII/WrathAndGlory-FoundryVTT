@@ -233,7 +233,17 @@ export class WrathAndGloryItem extends WarhammerItem {
     get rarity() { return this.system.rarity }
     get keywords() { return this.system.keywords || "" }
     get quantity() { return this.system.quantity }
-    get rating() { return this.system.rating }
+    get rating() {
+    return this.isArmour
+        ? this.system.ratingTotal
+        : this.system.rating;
+    }
+
+    get dodgePenalty() {
+        return this.isArmour
+            ? this.system.dodgePenaltyTotal
+            : 0;
+    }
     get traits() { return this.system.traits }
     get influence() { return this.system.influence }
     get benefits() { return this.system.benefits }

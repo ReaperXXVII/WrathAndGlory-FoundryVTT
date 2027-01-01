@@ -16,13 +16,57 @@ export class ArmourModel extends EquippedItemModel
     {
         let schema = super.defineSchema();
         schema.category = new fields.StringField({initial: "armour"});
-        schema.rating = new fields.NumberField({min : 0});
+        const proficiencyChoices = {
+            0: "PROFICIENCY.NONE",
+            1: "PROFICIENCY.SINGLE",
+            2: "PROFICIENCY.DOUBLE"
+        };
+
+        schema.rating = new fields.NumberField({
+            initial: 0, min: 0, nullable: false
+        });
+
+        schema.ratingBonus = new fields.NumberField({
+            initial: 0, nullable: false
+        });
+
+        schema.ratingProficiency = new fields.NumberField({
+            initial: 0, nullable: false, choices: proficiencyChoices
+        });
+
+        schema.dodgePenalty = new fields.SchemaField({
+            base: new fields.NumberField({
+                initial: 0, min: 0, nullable: false
+            }),
+            bonus: new fields.NumberField({
+                initial: 0, nullable: false
+            }),
+            proficiency: new fields.NumberField({
+                initial: 0, nullable: false, choices: proficiencyChoices
+            })
+        });
         schema.base = new fields.NumberField({min : 0});
         schema.encumbrance = new fields.NumberField({initial: 0, min: 0});
         schema.layer = new fields.NumberField({initial: 0, min: 0});
         schema.flex = new fields.NumberField({initial: 0, min: 0});
         schema.traits = new fields.EmbeddedDataField(TraitsModel);
         return schema;
+    }
+
+    get ratingTotal() {
+        const prof = this.parent.actor?.getProficiencyBonus(
+            this.ratingProficiency
+        ) ?? 0;
+
+        return this.rating + this.ratingBonus + prof;
+    }
+
+    get dodgePenaltyTotal() {
+        const prof = this.parent.actor?.getProficiencyBonus(
+            this.dodgePenalty.proficiency
+        ) ?? 0;
+
+        return this.dodgePenalty.base + this.dodgePenalty.bonus + prof;
     }
 
     get heavy() {

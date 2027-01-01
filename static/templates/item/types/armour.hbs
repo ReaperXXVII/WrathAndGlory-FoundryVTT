@@ -44,8 +44,68 @@
             </div>
         </div>
 
-        <div class="flexrow">
-            {{formGroup fields.rating value=source.system.rating}}
+        {{!-- RATING HEADERS --}}
+
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); text-align: center;">
+
+            <div style="grid-column: span 2;"></div>
+
+            <div>{{localize "ABILITY.BASE"}}</div>
+
+            <div>{{localize "ABILITY.BONUS"}}</div>
+
+            <div>{{localize "PROFICIENCY.HEADER"}}</div>
+
+            <div>{{localize "HEADER.TOTAL"}}</div>
+
+        </div>
+
+        {{!-- ARMOUR RATING --}}
+
+        <div class="form-group"
+            style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));">
+
+            <label style="grid-column: span 2;">
+                {{localize "ARMOUR.RATING_FULL"}}
+         </label>
+
+            <div class="form-fields"
+                style="grid-column: span 4; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));">
+
+                {{formInput fields.rating value=source.system.rating}}
+
+                {{formInput fields.ratingBonus value=source.system.ratingBonus}}
+
+                {{formInput fields.ratingProficiency value=source.system.ratingProficiency localize=true}}
+
+                <input type="number" value="{{system.ratingTotal}}" readonly>
+
+            </div>
+
+        </div>
+
+        {{!-- DODGE PENALTY --}}
+
+        <div class="form-group"
+            style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));">
+
+            <label style="grid-column: span 2;">
+                {{localize "HEADER.DODGEPENALTY"}}
+            </label>
+
+            <div class="form-fields"
+                style="grid-column: span 4; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));">
+
+                {{formInput fields.dodgePenalty.fields.base value=source.system.dodgePenalty.base}}
+
+                {{formInput fields.dodgePenalty.fields.bonus value=source.system.dodgePenalty.bonus}}
+
+                {{formInput fields.dodgePenalty.fields.proficiency value=source.system.dodgePenalty.proficiency localize=true}}
+
+                <input type="number" value="{{system.dodgePenaltyTotal}}" readonly>
+
+            </div>
+
         </div>
 
         {{> traits}}
