@@ -806,8 +806,25 @@ export class WrathAndGloryActor extends WarhammerActor {
     get skills() { return this.system.skills }
     get combat() { return this.system.combat }
     get bio() { return this.system.bio }
-    get advances() { return this.system.advances }
+    get proficiency() {
+        return this.system.advances?.proficiency ?? 0;
+    }
+
+    get rank() {
+        return this.system.advances?.rank ?? 0;
+    }
+
+    get tier() {
+        return this.system.advances?.tier ?? 0;
+    }
+
+    getProficiencyBonus(multiplier = 1) {
+        return this.proficiency * multiplier;
+    }
     get experience() { return this.system.experience }
+    get trainingExperience() {
+        return this.system.trainingExperience;
+    }
     get resources() { return this.system.resources }
     get corruption() { return this.system.corruption }
     get notes() { return this.system.notes }

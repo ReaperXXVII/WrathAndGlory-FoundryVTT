@@ -287,6 +287,12 @@ WNG.rankTypes = {
     "double" : "RANK.DOUBLE"
 }
 
+WNG.advancementThresholds = {
+    proficiency: [0, 155, 305, 455],
+    rank: [0, 100, 150, 200, 300, 350, 400, 450, 500, 550],
+    tier: [0, 155, 255, 400, 500]
+}
+
 WNG.difficultyRankTypes = {
     "none" :  "RANK.NONE",
     "minus-single" :  "RANK.MINUS_SINGLE",

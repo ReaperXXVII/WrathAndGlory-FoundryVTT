@@ -16,10 +16,16 @@ export class AgentModel extends StandardWNGActorModel {
             spent: new fields.NumberField({initial: 0}),
             total: new fields.NumberField({initial: 0})
         })
+        schema.trainingExperience = new fields.SchemaField({
+        current: new fields.NumberField({initial: 0}),
+        spent: new fields.NumberField({initial: 0}),
+        total: new fields.NumberField({initial: 0})
+        });
 
         schema.advances = new fields.SchemaField({
             tier: new fields.NumberField({initial: 0}),
-            rank: new fields.NumberField({initial: 0})
+            rank: new fields.NumberField({initial: 0}),
+            proficiency: new fields.NumberField({initial: 0})
           });
 
         schema.bio = new fields.SchemaField({
@@ -63,6 +69,15 @@ export class AgentModel extends StandardWNGActorModel {
 
     computeBase() {
         super.computeBase();
+        const xp = Math.max(0, this.experience.total);
+        const thresholds = game.wng.config.advancementThresholds;
+
+        this.advances.proficiency =
+            thresholds.proficiency.filter(value => xp >= value).length;
+        this.advances.rank =
+            thresholds.rank.filter(value => xp >= value).length;
+        this.advances.tier =
+            thresholds.tier.filter(value => xp >= value).length;
     }
 
     computeDerived()
@@ -77,6 +92,9 @@ export class AgentModel extends StandardWNGActorModel {
         }
 
         this.experience.current = this.experience.total - this.experience.spent;
+
+        this.trainingExperience.current =
+            this.trainingExperience.total - this.trainingExperience.spent;
     }
 
     static migrateData(data)
