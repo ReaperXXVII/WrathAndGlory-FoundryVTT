@@ -32,7 +32,6 @@ export default class ItemTraits extends WHFormApplication
         try {
             context.traits = Object.keys(this.document.system.traitsAvailable).map(i => {
                 let existing = this.document._source.system.traits.list.find(t => t.name == i)
-                this.document.update({"system.traits.list": newTraits})
 
                 if (this.document.type == "weaponUpgrade" || this.document.type == "ammo")
                 existing = this.document.system.traits.list.find(t => t.name == i && t.type == this.options.type) // Don't include traits from the other type for existing
@@ -45,8 +44,7 @@ export default class ItemTraits extends WHFormApplication
                 }
             })
         }
-        catch (e)
-        {
+        catch (e) {
             context.traits = []
             console.error("Something went wrong when trying to open the traits menu: " + e)
         }
