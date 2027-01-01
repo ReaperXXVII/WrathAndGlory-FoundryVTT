@@ -22,7 +22,6 @@ export class ArmourModel extends EquippedItemModel
         schema.layer = new fields.NumberField({initial: 0, min: 0});
         schema.flex = new fields.NumberField({initial: 0, min: 0});
         schema.traits = new fields.EmbeddedDataField(TraitsModel);
-        schema.invulnerable = new fields.BooleanField({});
         return schema;
     }
 

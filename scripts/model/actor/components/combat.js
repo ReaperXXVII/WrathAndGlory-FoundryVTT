@@ -113,7 +113,7 @@ export class CombatModel extends foundry.abstract.DataModel {
                 highestRes = item.rating
             }
 
-            if (item.system.traits.has("invulnerable") || item.system.invulnerable)
+            if (item.system.traits.has("invulnerable"))
             {
                this.resilience.invulnerable = true
             }
