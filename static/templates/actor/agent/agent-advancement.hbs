@@ -1,0 +1,217 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="{{tab.id}}">
+
+    {{!-- ADVANCES --}}
+
+    <h2 class="sheet-divider">{{localize "TITLE.ADVANCES"}}</h2>
+
+    <div class="notes-section"
+         style="display: flex; flex-direction: column; gap: 0.35rem;">
+
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;">
+
+            <div class="attribute-box single">
+                <div class="label" style="grid-column: 1 / span 8">
+                    {{localize "ADVANCE.TIER"}}
+                </div>
+                <div class="field" style="grid-column: 9 / span 4">
+                    <input type="number" value="{{system.advances.tier}}" readonly>
+                </div>
+            </div>
+
+            <div class="attribute-box single">
+                <div class="label" style="grid-column: 1 / span 8">
+                    {{localize "ADVANCE.RANK"}}
+                </div>
+                <div class="field" style="grid-column: 9 / span 4">
+                    <input type="number" value="{{system.advances.rank}}" readonly>
+                </div>
+            </div>
+
+            <div class="attribute-box single">
+                <div class="label" style="grid-column: 1 / span 8">
+                    {{localize "ADVANCE.PROFICIENCY"}}
+                </div>
+                <div class="field" style="grid-column: 9 / span 4">
+                    <input type="number" value="{{system.advances.proficiency}}" readonly>
+                </div>
+            </div>
+
+        </div>
+
+        {{!-- EXPERIENCE --}}
+
+        <h2 class="sheet-divider">{{localize "TITLE.EXPERIENCE"}}</h2>
+
+        <div class="advances labels">
+            <div class="attribute-box single experience labels">
+
+                <div class="label" style="grid-column: 1 / span 3"></div>
+
+                <div class="label" style="grid-column: 4 / span 3">
+                    {{localize "HEADER.CURRENT"}}
+                </div>
+
+                <div class="label" style="grid-column: 7 / span 3">
+                    {{localize "HEADER.SPENT"}}
+                </div>
+
+                <div class="label" style="grid-column: 10 / span 3">
+                    {{localize "HEADER.TOTAL"}}
+                </div>
+
+            </div>
+        </div>
+
+        {{#each experienceRows as |row|}}
+
+    <div class="advances">
+
+        <div class="attribute-box single experience">
+
+            {{!-- Resource Name --}}
+
+            <div class="label" style="grid-column: 1 / span 3">
+                {{localize row.label}}
+            </div>
+
+
+            {{!-- Current XP: Editable --}}
+
+            <div class="field" style="grid-column: 4 / span 3">
+                <input type="number"
+                       name="{{row.path}}.total"
+                       value="{{row.data.total}}"
+                       min="0">
+            </div>
+
+
+            {{!-- Spent XP: Editable --}}
+
+            <div class="field" style="grid-column: 7 / span 3">
+                <input type="number"
+                       data-xp-spent="{{row.path}}"
+                       value="{{row.data.spent}}"
+                       min="0">
+            </div>
+
+
+            {{!-- Total Remaining XP: Read Only --}}
+
+            <div class="field" style="grid-column: 10 / span 3">
+                <input type="number"
+                       value="{{row.data.current}}"
+                       readonly>
+            </div>
+
+        </div>
+
+    </div>
+
+{{/each}}
+
+        {{!-- ARCHETYPES --}}
+
+        <h2 class="sheet-divider">{{localize "TITLE.ARCHETYPES"}}</h2>
+
+        <div class="advances labels">
+            <div class="attribute-box single labels">
+
+                <div class="label" style="grid-column: 1 / span 3">
+                    {{localize "ADVANCE.TIER"}}
+                </div>
+
+                <div class="label" style="grid-column: 4 / span 6">
+                    {{localize "BIO.ARCHETYPE"}}
+                </div>
+
+                <div class="label" style="grid-column: 10 / span 3">
+                    {{localize "HEADER.COST"}}
+                </div>
+
+            </div>
+        </div>
+
+        {{#each archetypeRows as |row|}}
+
+            <div class="attribute-box single">
+
+                <div class="label" style="grid-column: 1 / span 3">
+                    {{localize "ADVANCE.TIER"}} {{row.tier}}
+                </div>
+
+                <div class="field" style="grid-column: 4 / span 6">
+
+                    {{#if row.id}}
+
+                        <input type="text"
+                               value="{{row.name}}" readonly>
+
+                    {{else}}
+
+                        {{#if row.locked}}
+
+                            <input type="text"
+                                   value="{{localize 'ADVANCE.LOCKED'}}" readonly>
+
+                        {{else}}
+
+                            <input type="text"
+                                   value="{{localize 'ADVANCE.NO_ARCHETYPE'}}" readonly>
+
+                        {{/if}}
+
+                    {{/if}}
+
+                </div>
+
+                <div class="field" style="grid-column: 10 / span 3">
+                    <input type="number"
+                           value="{{row.cost}}" readonly>
+                </div>
+
+            </div>
+
+        {{/each}}
+
+    </div>
+
+    {{!-- ASCENSION --}}
+
+    <h2 class="sheet-divider">{{localize "TITLE.ASCENSION"}}</h2>
+
+    <div class="ascensions">
+
+        <button type="button" data-action="createItem" data-type="ascension">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+
+        {{#each items.ascension}}
+
+            <div class="ascension context-menu-alt" data-uuid="{{this.uuid}}">
+
+                <img src="{{this.img}}">
+
+                <a data-action="editEmbedded">
+                    {{this.name}}
+                </a>
+
+            </div>
+
+        {{/each}}
+
+    </div>
+
+    {{!-- ADVANCEMENT NOTES --}}
+
+        <h2 class="sheet-divider">
+            {{localize "TITLE.ADVANCEMENT_NOTES"}}
+        </h2>
+
+        <div class="editor-section">
+            {{formInput fields.advancementNotes
+                value=system.advancementNotes
+                enriched=enriched.system.advancementNotes
+                toggled=true}}
+        </div>
+
+</section>

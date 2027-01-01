@@ -54,7 +54,7 @@ export class AgentModel extends StandardWNGActorModel {
         })
         
         schema.notes = new fields.HTMLField();
-
+        schema.advancementNotes = new fields.HTMLField();
         return schema;
     }
 

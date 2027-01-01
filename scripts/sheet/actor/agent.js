@@ -16,6 +16,7 @@ export class AgentSheet extends StandardActorSheet {
         abilities: { scrollable: [""], template: 'systems/wrath-and-glory/templates/actor/actor-abilities.hbs' },
         gear: { scrollable: [""], template: 'systems/wrath-and-glory/templates/actor/actor-gear.hbs' },
         effects: { scrollable: [""], template: 'systems/wrath-and-glory/templates/actor/actor-effects.hbs' },
+        advancement: {scrollable: [""],template: "systems/wrath-and-glory/templates/actor/agent/agent-advancement.hbs"},
         notes: { scrollable: [""], template: 'systems/wrath-and-glory/templates/actor/agent/agent-notes.hbs' },
       }
 
@@ -47,51 +48,93 @@ export class AgentSheet extends StandardActorSheet {
           label: "TAB.GEAR",
         },
         notes: {
+          id: "advancement",
+          group: "primary",
+          label: "TAB.ADVANCEMENT",
+        },
+        notes: {
           id: "notes",
           group: "primary",
           label: "TAB.NOTES",
         }
       }
 
-      async _prepareContext(options)
+    async _handleEnrichment()
     {
-        let context = await super._prepareContext(options);
+        const enrichment = await super._handleEnrichment();
 
-        this._attributeAndSkillTooltips(context);
+        enrichment.system ??= {};
 
-        context.experienceRows = [
-            {
-                label: "RESOURCE.EXPERIENCE",
-                path: "system.experience",
-                data: this.actor.system.experience,
-                manualSpent: false
-            },
-            {
-               label: "RESOURCE.TRAINING_EXPERIENCE",
-               path: "system.trainingExperience",
-               data: this.actor.system.trainingExperience,
-               manualSpent: true
-            }
-        ];
-
-        context.archetypeRows = Array.from({length: 5}, (_, i) => {
-            const tier = i + 1;
-
-            const item = this.actor.itemTypes.archetype.find(
-                a => a.system.tier === tier
+        enrichment.system.advancementNotes =
+            await foundry.applications.ux.TextEditor.enrichHTML(
+                this.actor.system.advancementNotes ?? "",
+                {
+                    async: true,
+                    secrets: this.actor.isOwner,
+                    relativeTo: this.actor
+                }
             );
 
-            return {
-                tier: tier,
-                id: item?.id,
-                name: item?.name ?? "",
-                cost: item?.system.cost ?? "",
-                locked: tier > this.actor.system.advances.tier
-            };
-        });
-
-        return context;
+        return enrichment;
     }
+
+      //#region Manual XP Spending
+
+    async _onRender(context, options)
+    {
+        await super._onRender(context, options);
+
+        this._xpSpentListeners?.abort();
+        this._xpSpentListeners = new AbortController();
+
+        for (const input of this.element.querySelectorAll("[data-xp-spent]"))
+        {
+            input.disabled = !this.actor.isOwner;
+
+            input.addEventListener("change", async (event) => {
+
+                event.stopPropagation();
+
+                if (!this.actor.isOwner)
+                    return;
+
+                const path = input.dataset.xpSpent;
+
+                if (!["system.experience", "system.trainingExperience"].includes(path))
+                    return;
+
+                const key = path.split(".")[1];
+
+                const resource = this.actor.system[key];
+
+                const desiredSpent = input.valueAsNumber;
+
+                if (!Number.isFinite(desiredSpent) || desiredSpent < 0)
+                {
+                    input.value = resource.spent;
+                    return;
+                }
+
+                const storedSpent =
+                    this.actor._source.system[key]?.spent ?? 0;
+
+                const automaticSpent =
+                    resource.spent - storedSpent;
+
+                const manualSpent =
+                    desiredSpent - automaticSpent;
+
+                await this.actor.update({
+                    [`${path}.spent`]: manualSpent
+                });
+
+            }, {
+                signal: this._xpSpentListeners.signal
+            });
+        }
+    }
+
+    //#endregion
 
       _attributeAndSkillTooltips(context) {
 

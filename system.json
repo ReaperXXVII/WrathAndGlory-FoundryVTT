@@ -43,7 +43,7 @@
   },
   "documentTypes" : {
     "Actor": {
-      "agent": {"htmlFields": ["notes"]},
+      "agent": {"htmlFields": ["notes", "advancementNotes"]},
       "threat": {"htmlFields": ["notes"]},
       "vehicle": {"htmlFields": ["notes"]}
     },

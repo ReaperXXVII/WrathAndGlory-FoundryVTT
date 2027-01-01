@@ -7,7 +7,8 @@
         overflow: auto;
     }
 
-    section[data-tab=notes]
+    section[data-tab=notes],
+    section[data-tab=advancement]
     {
         input[type=text]
         {
