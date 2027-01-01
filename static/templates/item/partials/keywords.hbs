@@ -2,7 +2,10 @@
     <label>Faction Keywords</label>
     <div class="form-fields" style="min-height: 2rem; justify-content: center;">
         {{#each factionKeywordItems}}
-            <span>{{this.name}}</span>
+            <a data-action="openKeywordReference"
+               data-keyword-uuid="{{this.uuid}}">
+                {{this.name}}
+            </a>
         {{/each}}
     </div>
 </div>
@@ -11,7 +14,10 @@
     <label>General Keywords</label>
     <div class="form-fields" style="min-height: 2rem; justify-content: center;">
         {{#each generalKeywordItems}}
-            <span>{{this.name}}</span>
+            <a data-action="openKeywordReference"
+               data-keyword-uuid="{{this.uuid}}">
+                {{this.name}}
+            </a>
         {{/each}}
     </div>
 </div>

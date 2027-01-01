@@ -25,8 +25,8 @@ export default class WnGItemSheet extends WarhammerItemSheetV2
       actions : {
         postToChat : function() {this.item.postItem()},
         editTraits : this._onEditTraits,
-        toggleCondition: this._onToggleCondition
-        
+        toggleCondition: this._onToggleCondition,
+        openKeywordReference: this._onOpenKeywordReference
       }
     }
 
@@ -181,6 +181,15 @@ export default class WnGItemSheet extends WarhammerItemSheetV2
         });
     }
 
+    static async _onOpenKeywordReference(ev, target)
+    {
+        let keyword = await fromUuid(target.dataset.keywordUuid);
+
+        if (keyword?.type === "keyword")
+        {
+            keyword.sheet.render(true);
+        }
+    }
 
     static _onEditTraits(ev, target) 
     {
