@@ -200,6 +200,13 @@ WNG.weaponCategory = {
     "launcher" : "CATEGORY.LAUNCHER",
 }
 
+WNG.armourCategory = {
+    "armour" : "CATEGORY.ARMOUR",
+    "helmet" : "CATEGORY.HELMET",
+    "shield" : "CATEGORY.SHIELD",
+    "power-field" : "CATEGORY.POWERFIELD",
+}
+
 WNG.powerActivations = {
     free : "ACTIVATION.FREE",
     action : "ACTIVATION.ACTION",

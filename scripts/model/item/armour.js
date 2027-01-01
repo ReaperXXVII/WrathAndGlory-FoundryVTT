@@ -15,6 +15,7 @@ export class ArmourModel extends EquippedItemModel
     static defineSchema() 
     {
         let schema = super.defineSchema();
+        schema.category = new fields.StringField({initial: "armour"});
         schema.rating = new fields.NumberField({min : 0});
         schema.base = new fields.NumberField({min : 0});
         schema.traits = new fields.EmbeddedDataField(TraitsModel);
