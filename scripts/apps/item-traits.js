@@ -77,7 +77,8 @@ export default class ItemTraits extends WHFormApplication
                     traitObj.type = this.options.type
                 newTraits.push(traitObj)
             }
-        
+        }
+    }
         this.document.update({"system.traits.list": newTraits});
 
     parseCustomTraits(string)
