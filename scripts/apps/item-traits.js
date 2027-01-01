@@ -78,8 +78,9 @@ export default class ItemTraits extends WHFormApplication
                 newTraits.push(traitObj)
             }
         }
-    }
+        
         this.document.update({"system.traits.list": newTraits});
+    }
 
     parseCustomTraits(string)
     {
