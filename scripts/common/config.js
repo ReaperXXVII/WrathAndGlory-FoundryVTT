@@ -194,7 +194,13 @@ WNG.traitHasRating = {
 }
 
 WNG.weaponRanges = {
-    "thrown": "WEAPON.THROWN"
+    short: "WEAPON.RANGE_SHORT",
+    medium: "WEAPON.RANGE_MEDIUM",
+    long: "WEAPON.RANGE_LONG"
+};
+
+WNG.thrownRanges = {
+    thrown: "WEAPON.THROWN"
 };
 
 //#region Thrown Weapon Configuration

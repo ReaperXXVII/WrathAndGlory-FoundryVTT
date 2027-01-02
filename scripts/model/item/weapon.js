@@ -33,8 +33,10 @@ export class WeaponModel extends EquippedItemModel
                 });
                 schema.grip = new fields.NumberField({
                     initial: 1,
-                    min: 1,
-                    integer: true
+                    min: 0,
+                    max: 2,
+                    integer: true,
+                    nullable: false
                 });
                 schema.range = new fields.SchemaField({
             short: new fields.NumberField({initial: 0, min: 0}),

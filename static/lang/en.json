@@ -258,6 +258,7 @@
   "HEADER.PSYCHIC_POWER": "Psychic Power",
   "HEADER.WEAPON": "Weapon",
   "WEAPON.GRIP": "Grip",
+  "GRIP.NONE": "None",
   "GRIP.ONE_HANDED": "One-Handed",
   "GRIP.TWO_HANDED": "Two-Handed",
   "HEADER.ARMOUR": "Armour",
