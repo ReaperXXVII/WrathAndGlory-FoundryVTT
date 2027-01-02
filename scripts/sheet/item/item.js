@@ -26,7 +26,8 @@ export default class WnGItemSheet extends WarhammerItemSheetV2
         postToChat : function() {this.item.postItem()},
         editTraits : this._onEditTraits,
         toggleCondition: this._onToggleCondition,
-        openKeywordReference: this._onOpenKeywordReference
+        openKeywordReference: this._onOpenKeywordReference,
+        removeKeywordReference: this._onRemoveKeywordReference
       }
     }
 
@@ -136,6 +137,8 @@ export default class WnGItemSheet extends WarhammerItemSheetV2
 
         if (this.document.system.keywordReferences)
         {
+            context.canEditKeywordReferences = this.document.isOwner;
+
             context.factionKeywordItems =
                 this.document.system.factionKeywordItems.map(item => ({
                     name: item.name,
@@ -212,6 +215,25 @@ export default class WnGItemSheet extends WarhammerItemSheetV2
         {
             keyword.sheet.render(true);
         }
+    }
+
+    static async _onRemoveKeywordReference(ev, target)
+    {
+        if (!this.document.isOwner)
+            return;
+
+        const uuid = target.dataset.keywordUuid;
+
+        const references = this.document.system.keywordReferences;
+
+        if (!uuid || !Array.isArray(references))
+            return;
+
+        return this.document.update({
+            "system.keywordReferences": references.filter(
+                reference => reference !== uuid
+            )
+        });
     }
 
     static _onEditTraits(ev, target) 

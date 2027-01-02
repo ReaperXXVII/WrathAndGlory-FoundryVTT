@@ -1,23 +1,76 @@
-<div class="form-group stacked">
-    <label>Faction Keywords</label>
-    <div class="form-fields" style="min-height: 2rem; justify-content: center;">
-        {{#each factionKeywordItems}}
-            <a data-action="openKeywordReference"
-               data-keyword-uuid="{{this.uuid}}">
-                {{this.name}}
-            </a>
-        {{/each}}
-    </div>
-</div>
+{{!-- FACTION KEYWORDS --}}
 
 <div class="form-group stacked">
-    <label>General Keywords</label>
-    <div class="form-fields" style="min-height: 2rem; justify-content: center;">
-        {{#each generalKeywordItems}}
-            <a data-action="openKeywordReference"
-               data-keyword-uuid="{{this.uuid}}">
-                {{this.name}}
-            </a>
+
+    <label>Faction Keywords</label>
+
+    <div class="form-fields"
+         style="min-height: 2rem; flex-wrap: wrap; gap: 0.5rem;">
+
+        {{#each factionKeywordItems}}
+
+            <span>
+
+                <a data-action="openKeywordReference"
+                   data-keyword-uuid="{{this.uuid}}">
+                    {{this.name}}
+                </a>
+
+                {{#if ../canEditKeywordReferences}}
+
+                    <a data-action="removeKeywordReference"
+                       data-keyword-uuid="{{this.uuid}}"
+                       title="Remove Keyword">
+
+                        <i class="fas fa-times"></i>
+
+                    </a>
+
+                {{/if}}
+
+            </span>
+
         {{/each}}
+
     </div>
+
+</div>
+
+
+{{!-- GENERAL KEYWORDS --}}
+
+<div class="form-group stacked">
+
+    <label>General Keywords</label>
+
+    <div class="form-fields"
+         style="min-height: 2rem; flex-wrap: wrap; gap: 0.5rem;">
+
+        {{#each generalKeywordItems}}
+
+            <span>
+
+                <a data-action="openKeywordReference"
+                   data-keyword-uuid="{{this.uuid}}">
+                    {{this.name}}
+                </a>
+
+                {{#if ../canEditKeywordReferences}}
+
+                    <a data-action="removeKeywordReference"
+                       data-keyword-uuid="{{this.uuid}}"
+                       title="Remove Keyword">
+
+                        <i class="fas fa-times"></i>
+
+                    </a>
+
+                {{/if}}
+
+            </span>
+
+        {{/each}}
+
+    </div>
+
 </div>
