@@ -813,32 +813,35 @@
           }
         }
       },
-      "weapon" : {
-        "FIELDS" : {
-          "category" : {
-            "label" : "Category"
-          },
-          "salvo" : {
-            "label" : "Salvo"
-          },
-          "range" : {
-            "melee" : {
-              "label" : "Range"
+      "weapon": {
+        "FIELDS": {
+            "category": {
+                "label": "Category"
             },
-            "thrown" : {
-              "label" : "Thrown S ×"
+            "encumbrance": {
+                "label": "Encumbrance"
+            },
+            "flex": {
+                "label": "Flex"
+            },
+            "salvo": {
+                "label": "Salvo"
+            },
+            "range": {
+                "melee": {
+                  "label": "Reach"
+                }
+            },
+            "twinned": {
+                "label": "Twinned"
+            },
+            "combi": {
+                "id": {
+                    "label": "Combi"
+                }
             }
-          },
-          "twinned" : {
-            "label" : "Twinned"
-          },
-          "combi" : {
-            "id" : {
-              "label" : "Combi"
-            }
-          }
         }
-      },
+    },
       "psychicPower" : {
         "FIELDS" : {
           "cost" : {
