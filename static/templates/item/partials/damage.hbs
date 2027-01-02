@@ -1,54 +1,135 @@
-<div class="damage-labels">
-        <div class="spacer"></div>
-        <div class="labels">
-                <div>{{localize "ABILITY.BASE"}}</div>
-                <div>{{localize "ABILITY.BONUS"}}</div>
-                <div>{{localize "ABILITY.RANK"}}</div>
-        </div>
-</div>
-<div class="form-group">
-        <label>{{localize "ABILITY.DAMAGE"}}</label>
-        <div class="form-fields">
-                {{formInput fields.base value=damage.base}}
-                {{formInput fields.bonus value=damage.bonus}}
-                {{formInput fields.rank value=damage.rank localize=true}}
-        </div>
-</div>
-<div class="form-group">
+{{!-- DAMAGE HEADERS --}}
 
-        <label>{{localize "ABILITY.ED"}}</label>
-        <div class="form-fields">
-                {{formInput fields.ed.fields.base value=damage.ed.base}}
-                {{formInput fields.ed.fields.bonus value=damage.ed.bonus}}
-                {{formInput fields.ed.fields.rank value=damage.ed.rank localize=true}}
-        </div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); text-align: center;">
+
+    <div style="grid-column: span 2;"></div>
+
+    <div>{{localize "ABILITY.BASE"}}</div>
+
+    <div>{{localize "ABILITY.BONUS"}}</div>
+
+    <div>{{localize "PROFICIENCY.HEADER"}}</div>
+
+    <div>{{localize "HEADER.TOTAL"}}</div>
+
 </div>
+
+
+{{!-- DAMAGE --}}
+
+<div class="form-group"
+     style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));">
+
+    <label style="grid-column: span 2;">
+        {{localize "ABILITY.DAMAGE"}}
+    </label>
+
+    <div class="form-fields"
+         style="grid-column: span 4; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));">
+
+        {{formInput fields.base value=damage.base}}
+
+        {{formInput fields.bonus value=damage.bonus}}
+
+        {{formInput fields.proficiency value=damage.proficiency localize=true}}
+
+        <input type="number" value="{{damageTotals.damage}}" readonly>
+
+    </div>
+
+</div>
+
+
+{{!-- EXTRA DAMAGE --}}
+
+<div class="form-group"
+     style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));">
+
+    <label style="grid-column: span 2;">
+        {{localize "ABILITY.ED"}}
+    </label>
+
+    <div class="form-fields"
+         style="grid-column: span 4; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));">
+
+        {{formInput fields.ed.fields.base value=damage.ed.base}}
+
+        {{formInput fields.ed.fields.bonus value=damage.ed.bonus}}
+
+        {{formInput fields.ed.fields.proficiency value=damage.ed.proficiency localize=true}}
+
+        <input type="number" value="{{damageTotals.ed}}" readonly>
+
+    </div>
+
+</div>
+
+
+{{!-- ARMOUR PENETRATION --}}
+
 {{#unless hideAP}}
-<div class="form-group">
 
-        <label>{{localize "ABILITY.AP"}}</label>
-        <div class="form-fields">
-                {{formInput fields.ap.fields.base value=damage.ap.base}}
-                {{formInput fields.ap.fields.bonus value=damage.ap.bonus}}
-                {{formInput fields.ap.fields.rank value=damage.ap.rank localize=true}}
-        </div>
+<div class="form-group"
+     style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));">
+
+    <label style="grid-column: span 2;">
+        {{localize "ABILITY.AP"}}
+    </label>
+
+    <div class="form-fields"
+         style="grid-column: span 4; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));">
+
+        {{formInput fields.ap.fields.base value=damage.ap.base}}
+
+        {{formInput fields.ap.fields.bonus value=damage.ap.bonus}}
+
+        {{formInput fields.ap.fields.proficiency value=damage.ap.proficiency localize=true}}
+
+        <input type="number" value="{{damageTotals.ap}}" readonly>
+
+    </div>
+
 </div>
+
 {{/unless}}
 
+
+{{!-- OTHER DAMAGE --}}
+
+{{#unless hideOther}}
+
 <div class="damage-labels">
-        <div class="spacer"></div>
-        <div class="labels">
-                <div>{{localize "ABILITY.SHOCK"}}</div>
-                <div>{{localize "ABILITY.WOUNDS"}}</div>
-                <div>{{localize "ABILITY.MORTAL"}}</div>
-        </div>
+
+    <div class="spacer"></div>
+
+    <div class="labels">
+        <div>{{localize "ABILITY.SHOCK"}}</div>
+        <div>{{localize "ABILITY.WOUNDS"}}</div>
+        <div>{{localize "ABILITY.MORTAL"}}</div>
+    </div>
+
 </div>
+
 <div class="form-group">
 
-        <label>{{localize "ABILITY.OTHER"}}</label>
-        <div class="form-fields">
-                {{formInput fields.otherDamage.fields.shock value=damage.otherDamage.shock  classes="centered"}}
-                {{formInput fields.otherDamage.fields.wounds value=damage.otherDamage.wounds classes="centered"}}
-                {{formInput fields.otherDamage.fields.mortal value=damage.otherDamage.mortal classes="centered"}}
-        </div>
+    <label>{{localize "ABILITY.OTHER"}}</label>
+
+    <div class="form-fields">
+
+        {{formInput fields.otherDamage.fields.shock
+            value=damage.otherDamage.shock
+            classes="centered"}}
+
+        {{formInput fields.otherDamage.fields.wounds
+            value=damage.otherDamage.wounds
+            classes="centered"}}
+
+        {{formInput fields.otherDamage.fields.mortal
+            value=damage.otherDamage.mortal
+            classes="centered"}}
+
+    </div>
+
 </div>
+
+{{/unless}}

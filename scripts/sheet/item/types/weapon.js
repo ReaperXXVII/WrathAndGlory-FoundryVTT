@@ -22,6 +22,23 @@ export default class WeaponSheet extends WnGItemSheet {
   async _prepareContext(options)
   {
     let context = await super._prepareContext(options);
+    //#region Weapon Category
+
+    const category = this.document.system.category;
+
+    context.weaponRange = {
+        label: game.wng.config.weaponCategory[category],
+
+        melee: category === "melee",
+
+        blast: category === "launcher"
+            || category === "grenade-missile",
+
+        throwing: category === "melee"
+            || category === "grenade-missile"
+    };
+
+    //#endregion
     context.rangeType = (this.document.system.isMelee || this.document.system.category == "grenade-missile") ? "single" : "multi"
     context.upgradeEffects = this.document.system.upgradeItems.reduce((effects, upgrade) => effects.concat(upgrade.effects.contents), []) 
     context.ownedWeapons = this.document.actor?.itemTypes.weapon.filter(i => i.id != this.item.id).map(i => {

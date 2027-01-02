@@ -207,7 +207,10 @@ async _prepareContext(options)
 
       if (!isNaN(weapon.system.salvo) && weapon.system.salvo <= 1)
       {
-        this.fields.ed.value += weapon.system.damage.ed.base + weapon.system.damage.ed.bonus + (weapon.system.damage.ed.rank * this.actor.system.advances?.rank || 0);
+        this.fields.ed.value += weapon.system.damage.getTotal(
+        "ed",
+        this.actor?.proficiency ?? 0
+        );
       }
       this.tooltips.finish(this, "Twinned")
     }
@@ -269,38 +272,31 @@ async _prepareContext(options)
 
   computeRange()
   {
-    let range
-    let weapon = this.weapon;
-    if (this.fields.distance && weapon.isRanged) {
+      const weapon = this.weapon;
 
-      if (this.fields.distance <= weapon.range.short) 
+      if (!weapon.isRanged)
       {
-        range = "short"
+          return;
       }
 
-      else if (this.fields.distance > weapon.range.short && this.fields.distance <= weapon.range.medium) 
+      const range = weapon.system.getRangeBand(
+          this.fields.distance,
+          this.actor
+      );
+
+      if (range === undefined)
       {
-        range = "medium"
+          return;
       }
 
-      else if (this.fields.distance > weapon.range.medium && this.fields.distance <= weapon.range.long) 
-      {
-        range = "long"
-      }
-
-      else 
-      {
-        range = ""
-        if (this.fields.distance) {
-          ui.notifications.warn(game.i18n.localize("DIALOG.OUT_OF_RANGE"))
-        }
-      }
-    }
-
-    if (range)
-    {
       this.fields.range = range;
-    }
+
+      if (range === "")
+      {
+          ui.notifications.warn(
+            game.i18n.localize("DIALOG.OUT_OF_RANGE")
+          );
+      }
   }
 
   _defaultFields() 

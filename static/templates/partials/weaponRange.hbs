@@ -1,0 +1,128 @@
+{{!-- CATEGORY HEADERS --}}
+
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); text-align: center;">
+
+    <div style="grid-column: span 2;"></div>
+
+
+    {{!-- REACH / BLAST / SALVO --}}
+
+    {{#if weaponRange.melee}}
+
+        <div>{{localize "WEAPON.REACH"}}</div>
+
+    {{else if weaponRange.blast}}
+
+        <div>{{localize "WEAPON.BLAST_VALUE"}}</div>
+
+    {{else}}
+
+        <div>{{localize "WEAPON.SALVO_VALUE"}}</div>
+
+    {{/if}}
+
+
+    {{!-- THROWING / RANGED HEADERS --}}
+
+    {{#if weaponRange.throwing}}
+
+        <div>{{localize "ABILITY.BASE"}}</div>
+
+        <div>{{localize "ABILITY.BONUS"}}</div>
+
+        <div>{{localize "HEADER.TOTAL"}}</div>
+
+    {{else}}
+
+        <div>{{localize "WEAPON.RANGE_SHORT"}}</div>
+
+        <div>{{localize "WEAPON.RANGE_MEDIUM"}}</div>
+
+        <div>{{localize "WEAPON.RANGE_LONG"}}</div>
+
+    {{/if}}
+
+</div>
+
+
+{{!-- CATEGORY INPUT FIELDS --}}
+
+<div class="form-group"
+     style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));">
+
+    <label style="grid-column: span 2;">
+
+        {{localize weaponRange.label}}
+
+    </label>
+
+    <div class="form-fields"
+         style="grid-column: span 4; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));">
+
+
+        {{!-- REACH / BLAST / SALVO --}}
+
+        {{#if weaponRange.melee}}
+
+            {{formInput fields.range.fields.melee
+                value=source.system.range.melee}}
+
+        {{else if weaponRange.blast}}
+
+            <input type="number"
+                   value="{{system.blast}}"
+                   readonly>
+
+        {{else}}
+
+            {{formInput fields.salvo
+                value=source.system.salvo}}
+
+        {{/if}}
+
+
+        {{!-- THROWING DISTANCE --}}
+
+        {{#if weaponRange.throwing}}
+
+            <select name="system.thrown.base"
+                    data-dtype="Number">
+
+                {{selectOptions (config "thrownBase")
+                    selected=system.thrownBase
+                    localize=true}}
+
+            </select>
+
+            <select name="system.thrown.bonus"
+                    data-dtype="Number">
+
+                {{selectOptions (config "thrownBonus")
+                    selected=source.system.thrown.bonus
+                    localize=true}}
+
+            </select>
+
+            <input type="text"
+                   value="{{system.thrownTotal}}"
+                   readonly>
+
+
+        {{!-- RANGED DISTANCE --}}
+
+        {{else}}
+
+            {{formInput fields.range.fields.short
+                value=source.system.range.short}}
+
+            {{formInput fields.range.fields.medium
+                value=source.system.range.medium}}
+
+            {{formInput fields.range.fields.long
+                value=source.system.range.long}}
+
+        {{/if}}
+
+    </div>
+
+</div>

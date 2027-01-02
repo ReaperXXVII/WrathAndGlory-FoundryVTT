@@ -1,0 +1,80 @@
+{{!-- ENCUMBRANCE / HEAVY / FLEX --}}
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;">
+
+    {{!-- Encumbrance --}}
+
+    {{formGroup fields.encumbrance value=source.system.encumbrance}}
+
+
+    {{!-- Heavy --}}
+
+    <div class="form-group">
+        <label>{{localize "TRAIT.Heavy"}}</label>
+
+        <div class="form-fields">
+            <input type="number"
+                   value="{{system.heavy}}"
+                   readonly>
+        </div>
+    </div>
+
+
+    {{!-- Flex --}}
+
+    {{formGroup fields.flex value=source.system.flex}}
+
+</div>
+
+
+{{!-- BULK / GRIP / CUMBERSOME --}}
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;">
+
+    {{!-- Bulk --}}
+
+    <div class="form-group">
+        <label>{{localize "TRAIT.Bulk"}}</label>
+
+        <div class="form-fields">
+            <input type="number"
+                   value="{{system.bulk}}"
+                   readonly>
+        </div>
+    </div>
+
+
+    {{!-- Grip --}}
+
+    <div class="form-group">
+
+    <label>{{localize "WEAPON.GRIP"}}</label>
+
+    <div class="form-fields">
+
+        <select name="system.grip" data-dtype="Number">
+
+            {{selectOptions (config "weaponGrip")
+                selected=source.system.grip
+                localize=true}}
+
+        </select>
+
+    </div>
+
+</div>
+
+
+    {{!-- Cumbersome --}}
+
+    <div class="form-group">
+        <label>{{localize "TRAIT.Cumbersome"}}</label>
+
+        <div class="form-fields">
+            <input type="number"
+                   value="{{system.cumbersome}}"
+                   readonly>
+        </div>
+    </div>
+
+</div>

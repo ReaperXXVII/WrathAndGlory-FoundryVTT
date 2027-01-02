@@ -66,24 +66,34 @@ export class AttackDialog extends CommonDialog {
 
   // These are the intrinsic attack stats already used by the original
   // damage calculation. Selected effects and options are applied elsewhere.
-  _intrinsicRollValues()
-  {
-      const item = this.data.weapon || this.data.ability || this.data.power;
-      if (!item) return {};
-      const damage = item.system.damage;
-      const isPower = !!this.data.power;
-      const rank = isPower ? 0 : this._rollNumber(this.actor.system.advances?.rank);
-      const stat = value => this._rollNumber(value?.base) + this._rollNumber(value?.bonus)
-          + this._rollNumber(value?.rank) * rank;
-      const meleeAttribute = this.data.weapon?.isMelee && damage.attribute
-          ? this._rollNumber(this.actor.system.attributes?.[damage.attribute]?.total) : 0;
-      return {
-          pool: isPower ? 0 : this._rollNumber(item.attack?.base) + this._rollNumber(item.attack?.bonus),
-          damage: stat(damage) + meleeAttribute,
-          ed: stat(damage.ed),
-          ap: stat(damage.ap)
-      };
-  }
+    _intrinsicRollValues()
+        {
+            const item = this.data.weapon
+                || this.data.ability
+                || this.data.power;
+
+            if (!item) return {};
+
+            const damage = item.system.damage;
+            const isPower = !!this.data.power;
+            const proficiency = this.actor?.proficiency ?? 0;
+
+            return {
+                pool: isPower
+                    ? 0
+                    : this._rollNumber(item.attack?.base)
+                    + this._rollNumber(item.attack?.bonus),
+
+                damage: damage.getAttackTotal(
+                    this.actor,
+                    !!this.data.weapon?.isMelee
+                ),
+
+                ed: damage.getTotal("ed", proficiency),
+
+                ap: damage.getTotal("ap", proficiency)
+            };
+        }
 
   _getSubmissionData()
   {

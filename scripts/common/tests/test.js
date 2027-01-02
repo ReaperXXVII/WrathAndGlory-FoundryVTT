@@ -95,28 +95,43 @@ export class WNGTest extends WarhammerTestBase {
   }
 
   addDamageData(data)
-  {
+{
     if (data instanceof DamageModel)
     {
-      this.testData.damage = {
-        base : data.base,
-        ed : {value : data.ed.base + data.ed.bonus + (data.ed.rank * (this.actor.system.advances?.rank || 0)), dice : data.ed.dice},
-        ap : {value : data.ap.base + data.ed.bonus + (data.ap.rank * (this.actor.system.advances?.rank || 0)), dice : data.ap.dice},
-        damageDice : data.damageDice,
-        other : data.otherDamage
-      }
+        const proficiency = this.actor?.proficiency ?? 0;
+
+        this.testData.damage = {
+
+            base: data.getAttackTotal(this.actor),
+
+            ed: {
+                value: data.getTotal("ed", proficiency),
+                dice: data.ed.dice
+            },
+
+            ap: {
+                value: data.getTotal("ap", proficiency),
+                dice: data.ap.dice
+            },
+
+            damageDice: data.damageDice,
+
+            other: data.otherDamage
+        };
     }
-    else // From a Dialog
+    else
     {
-      this.testData.damage = {
-        base : data.damage,
-        ed : data.ed,
-        ap : data.ap,
-        damageDice : data.damageDice,
-        other : this.item.system.damage.otherDamage
-      }
+        // Damage received from a dialog
+
+        this.testData.damage = {
+            base: data.damage,
+            ed: data.ed,
+            ap: data.ap,
+            damageDice: data.damageDice,
+            other: this.item.system.damage.otherDamage
+        };
     }
-  }
+}
 
   static fromData(data)
   {

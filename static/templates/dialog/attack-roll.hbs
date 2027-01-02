@@ -32,7 +32,17 @@
 
                 <input style="flex: 0 0 50px" data-tooltip="{{tooltips.distance}}" data-tooltip-direction="LEFT" name="distance" type="number" value="{{fields.distance}}" />
                 <select {{#if fields.distance}}disabled{{/if}} data-tooltip="{{tooltips.range}}" data-tooltip-direction="LEFT" name="range">
-                    {{selectOptions (config "ranges") selected=fields.range blank=""}}
+                    {{#if (eq data.weapon.system.category "grenade-missile")}}
+
+                        {{selectOptions (config "thrownRanges")
+                            selected=fields.range blank=""}}
+
+                    {{else}}
+
+                        {{selectOptions (config "weaponRanges")
+                            selected=fields.range blank=""}}
+
+                     {{/if}}
                 </select>
             </div>
         </div>

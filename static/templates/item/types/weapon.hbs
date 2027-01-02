@@ -1,60 +1,131 @@
-<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="{{tab.id}}">
-        {{> physical hideQuantity=(not (eq system.category "grenade-missile"))}}
+<section class="tab {{tab.cssClass}}"
+         data-group="primary"
+         data-tab="{{tab.id}}">
 
-        {{formGroup fields.category value=system.category choices=(config "weaponCategory")}}
+    {{!-- CATEGORY --}}
 
+    <div class="form-group">
 
-        {{#if (eq rangeType "single")}}
-        <div class="flexrow">
-                {{formGroup fields.range.fields.melee value=source.system.range.melee}}
-                {{formGroup fields.range.fields.thrown value=source.system.range.thrown}}
+        <label style="flex: 0 0 33.333%;">
+            {{localize "ARMOUR.CATEGORY"}}
+        </label>
+
+        <div class="form-fields" style="flex: 1;">
+
+            <select name="system.category">
+
+                {{selectOptions (config "weaponCategory")
+                    selected=source.system.category
+                    localize=true}}
+
+            </select>
+
         </div>
-        {{else if (eq rangeType "multi")}}
-        <div class="flexrow">
-                <div class="form-group">
-                        <label>{{localize "WEAPON.RANGE"}}</label>
-                        <div class="form-fields">
-                                {{formInput fields.range.fields.short value=source.system.range.short}}
-                                {{formInput fields.range.fields.medium value=source.system.range.medium}}
-                                {{formInput fields.range.fields.long value=source.system.range.long}}
-                        </div>
-                </div>
-                {{formGroup fields.salvo value=system.salvo}}
 
-        </div>
-        {{/if}}
-
-        {{> damage fields=fields.damage.fields damage=source.system.damage}}
-        {{> traits}}
-
-        {{> keywords}}
-        
-        {{#if (eq item.actor.type "vehicle")}}
-                {{formGroup fields.twinned value=system.twinned}}
-        {{/if}}
-
-        {{#if ownedWeapons.length}}
-        {{formGroup fields.combi.fields.id value=system.combi.id choices=ownedWeapons valueAttr="id" labelAttr="name"}}
-        {{/if}}
-
-            <div class="sheet-list">
-        <div class="list-header row-content">
-            <div class="list-name">{{localize "HEADER.UPGRADES"}}</div>
-        </div>
-        <div class="list-content" data-path="system.upgrades">
-            {{#each document.system.upgrades}}
-                <div class="list-row" data-index="{{@key}}">
-                    <div class="row-content">
-                        <div class="list-name">
-                            <img src="{{this.img}}" >
-                            <a class="label" data-action="openUpgrade">{{this.name}}</a>
-                        </div>
-                        <div class="list-controls">
-                            <a class="list-control" data-action="listDelete"><i class="fa-regular fa-xmark"></i></a>
-                        </div>
-                    </div>
-                </div>
-            {{/each}}
-        </div>
     </div>
+
+
+    {{!-- PHYSICAL STATISTICS --}}
+
+    {{> physical hideQuantity=(not (eq system.category "grenade-missile"))}}
+
+
+    {{!-- WEAPON STATISTICS --}}
+
+    {{> weaponStats}}
+
+
+    {{!-- DAMAGE --}}
+
+    {{> damage
+        fields=fields.damage.fields
+        damage=source.system.damage
+        hideOther=true}}
+
+
+    {{!-- CATEGORY STATISTICS --}}
+
+    {{> weaponRange}}
+
+
+    {{!-- VEHICLE WEAPONS --}}
+
+    {{#if (eq item.actor.type "vehicle")}}
+
+        {{formGroup fields.twinned value=system.twinned}}
+
+    {{/if}}
+
+
+    {{!-- COMBI-WEAPONS --}}
+
+    {{#if ownedWeapons.length}}
+
+        {{formGroup fields.combi.fields.id
+            value=system.combi.id
+            choices=ownedWeapons
+            valueAttr="id"
+            labelAttr="name"}}
+
+    {{/if}}
+
+
+    {{!-- TRAITS --}}
+
+    {{> traits}}
+
+
+    {{!-- UPGRADES --}}
+
+    <div class="sheet-list">
+
+        <div class="list-header row-content">
+
+            <div class="list-name">
+                {{localize "HEADER.UPGRADES"}}
+            </div>
+
+        </div>
+
+        <div class="list-content" data-path="system.upgrades">
+
+            {{#each document.system.upgrades}}
+
+                <div class="list-row" data-index="{{@key}}">
+
+                    <div class="row-content">
+
+                        <div class="list-name">
+
+                            <img src="{{this.img}}">
+
+                            <a class="label" data-action="openUpgrade">
+                                {{this.name}}
+                            </a>
+
+                        </div>
+
+                        <div class="list-controls">
+
+                            <a class="list-control" data-action="listDelete">
+                                <i class="fa-regular fa-xmark"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {{/each}}
+
+        </div>
+
+    </div>
+
+
+    {{!-- KEYWORDS --}}
+
+    {{> keywords}}
+
 </section>

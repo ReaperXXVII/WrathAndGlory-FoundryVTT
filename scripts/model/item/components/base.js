@@ -58,10 +58,14 @@ export class BaseItemModel extends BaseWarhammerItemModel
         }
 
         let validDamage = (obj) => {
-            if (!obj) return false
-            
-            return ("base" in obj || "bonus" in obj || "rank" in obj)
-        }
+            if (!obj || typeof obj !== "object") return false;
+
+            return (
+                "base" in obj ||
+                "bonus" in obj ||
+                "proficiency" in obj
+            );
+        };
 
         if (data.damage)
         {
@@ -92,54 +96,11 @@ export class BaseItemModel extends BaseWarhammerItemModel
 
             if (typeof data.damage.ap?.dice == "number" && data.damage.ap?.dice != 0)
             {
-                data.damage.ed.dice = "1d6"
-            }
-
-
-
-            if (data.damage.otherDamage?.mortalWounds) 
-            {
-                data.otherDamage.mortal = data.otherDamage.mortalWounds;
-                delete data.otherDamage.mortalWounds;
-            }
-            if (data.damage)
-            {
-                data.damage.rank = this._convertRank(data.damage.rank);
-            }
-            if (data.damage.ed)
-            {
-                data.damage.ed.rank = this._convertRank(data.damage.ed.rank);
-            }
-            if (data.damage.ap)
-            {
-                data.damage.ap.rank = this._convertRank(data.damage.ap.rank);
+                data.damage.ap.dice = "1d6"
             }
         }
         return data;
-
     }
-
-    static _convertRank(str)
-    {
-        if (typeof str == "string")
-        {
-
-            return {
-                "none": 0,
-                "single": 1,
-                "double": 2
-            }[str];
-        }
-        else if (isNaN(str))
-        {
-            return 0;
-        }
-        else 
-        {
-            return str;
-        }
-    }
-
 }
 
 

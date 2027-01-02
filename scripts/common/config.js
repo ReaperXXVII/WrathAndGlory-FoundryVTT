@@ -82,6 +82,8 @@ WNG.weaponTraits = {
     "assault": "TRAIT.Assault",
     "blast": "TRAIT.Blast",
     "brutal": "TRAIT.Brutal",
+    "bulk": "TRAIT.Bulk",
+    "cumbersome": "TRAIT.Cumbersome",
     "force": "TRAIT.Force",
     "flamer": "TRAIT.Flamer",
     "heavy": "TRAIT.Heavy",
@@ -147,6 +149,8 @@ WNG.weaponTraitHasRating = {
     "assault": false,
     "blast": true,
     "brutal": false,
+    "bulk": true,
+    "cumbersome": true,
     "force": false,
     "flamer": false,
     "heavy": true,
@@ -189,11 +193,28 @@ WNG.traitHasRating = {
     ...WNG.vehicleTraitHasRating,
 }
 
-WNG.ranges = {
-    "short" : "RANGE.SHORT",
-    "medium" : "RANGE.MEDIUM",
-    "long" : "RANGE.LONG"
-}
+WNG.weaponRanges = {
+    "thrown": "WEAPON.THROWN"
+};
+
+//#region Thrown Weapon Configuration
+
+WNG.thrownBase = {
+    0: "THROWN.BASE_NONE",
+    1: "THROWN.BASE_SINGLE",
+    2: "THROWN.BASE_DOUBLE",
+    4: "THROWN.BASE_QUADRUPLE"
+};
+
+WNG.thrownBonus = {
+    0.25: "THROWN.BONUS_QUARTER",
+    0.5: "THROWN.BONUS_HALF",
+    1: "THROWN.BONUS_NONE",
+    2: "THROWN.BONUS_DOUBLE",
+    4: "THROWN.BONUS_QUADRUPLE"
+};
+
+//#endregion
 
 
 WNG.traitDescriptions = {}
@@ -230,6 +251,12 @@ WNG.weaponCategory = {
     "grenade-missile" : "CATEGORY.GRENADE_MISSILE",
     "launcher" : "CATEGORY.LAUNCHER",
 }
+WNG.weaponGrip = {
+    0: "GRIP.NONE",
+    1: "GRIP.ONE_HANDED",
+    2: "GRIP.TWO_HANDED"
+}
+
 
 WNG.armourCategory = {
     "armour" : "CATEGORY.ARMOUR",
@@ -287,9 +314,9 @@ WNG.convictionTests = {
 
 
 WNG.rankTypes = {
-    "none" : "RANK.NONE",
-    "single" : "RANK.SINGLE",
-    "double" : "RANK.DOUBLE"
+    "none" : "PROFICIENCY.NONE",
+    "single" : "PROFICIENCY.SINGLE",
+    "double" : "PROFICIENCY.DOUBLE"
 }
 
 WNG.advancementThresholds = {

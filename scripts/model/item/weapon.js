@@ -23,13 +23,39 @@ export class WeaponModel extends EquippedItemModel
 
         schema.damage = new fields.EmbeddedDataField(DamageModel);
         schema.category = new fields.StringField({initial : "melee"});
-        schema.range = new fields.SchemaField({
-            short : new fields.NumberField({}),
-            medium : new fields.NumberField({}),
-            long : new fields.NumberField({}),
-            melee : new fields.NumberField({initial : 1}),
-            thrown : new fields.NumberField({nullable : true}),
-        })
+        schema.encumbrance = new fields.NumberField({
+                    initial: 0,
+                    min: 0
+                });
+                schema.flex = new fields.NumberField({
+                    initial: 0,
+                    min: 0
+                });
+                schema.grip = new fields.NumberField({
+                    initial: 1,
+                    min: 1,
+                    integer: true
+                });
+                schema.range = new fields.SchemaField({
+            short: new fields.NumberField({initial: 0, min: 0}),
+            medium: new fields.NumberField({initial: 0, min: 0}),
+            long: new fields.NumberField({initial: 0, min: 0}),
+            melee: new fields.NumberField({initial: 1, min: 0})
+        });
+
+        schema.thrown = new fields.SchemaField({
+            base: new fields.NumberField({
+                initial: null,
+                min: 0,
+                nullable: true
+            }),
+
+            bonus: new fields.NumberField({
+                initial: 1,
+                min: 0.25,
+                nullable: false
+            })
+        });
         schema.ammo = new fields.EmbeddedDataField(DocumentReferenceModel);
         schema.salvo = new fields.NumberField({})
         schema.needsReload = new fields.BooleanField();
@@ -40,6 +66,26 @@ export class WeaponModel extends EquippedItemModel
         return schema;
     }
 
+    //#region Weapon Trait Values
+
+    get heavy() {
+        return Number(this.traits.has("heavy")?.rating) || 0;
+    }
+
+    get bulk() {
+        return Number(this.traits.has("bulk")?.rating) || 0;
+    }
+
+    get cumbersome() {
+        return Number(this.traits.has("cumbersome")?.rating) || 0;
+    }
+
+    get blast() {
+        return Number(this.traits.has("blast")?.rating) || 0;
+    }
+
+    //#endregion
+
     get isMelee() {
         return this.category == "melee"
     }
@@ -48,49 +94,153 @@ export class WeaponModel extends EquippedItemModel
         return this.category == "ranged" || this.category == "launcher" || this.category == "grenade-missile"
     }
 
-    get hasSalvo()
+   get hasSalvo()
     {
-        if (["", "-", "—", "–"].includes(this.salvo))
-        {
-            return false;
-        }
-        else 
-        {
-            return !isNaN(this.salvo);
-        }
+        return this.category === "ranged"
+            && Number(this.salvo) > 0;
     }
 
-    get Range() {
-        if (this.isRanged) {
-            if (this.category == "grenade-missile") 
-            {
-                if (this.parent.actor && this.parent.actor.type != "vehicle")
-                    return this.range.thrown * this.parent.actor.attributes.strength.total
-                else if (this.range.thrown)
-                    return `S x ${this.range.thrown}`
-            }
-            else {
-                const short = this.range.short < 1 ? "-" : this.range.short;
-                const medium = this.range.medium < 1 ? "-" : this.range.medium;
-                const long = this.range.long < 1 ? "-" : this.range.long;
-                const salvo = this.salvo < 1 ? "-" : this.salvo;
-                return `${salvo} | ${short} / ${medium} / ${long}`;
-            }
-        }
-        else if (this.isMelee) {
-            return this.range.melee
-        }
+    //#region Throwing Distance
+
+    get thrownBase()
+    {
+        return this.thrown.base
+            ?? (this.category === "grenade-missile" ? 4 : 0);
     }
 
-    get Category() {
-        switch (this.category) {
+    get thrownMultiplier()
+    {
+        return Number(this.thrownBase)
+            * Number(this.thrown.bonus ?? 1);
+    }
+
+    getThrownDistance(actor = this.parent?.actor)
+    {
+        if (this.thrownMultiplier === 0)
+        {
+            return 0;
+        }
+
+        const strength = actor?.system?.attributes?.strength?.total;
+
+        if (strength == null || !Number.isFinite(Number(strength)))
+        {
+            return null;
+        }
+
+        return Number(strength) * this.thrownMultiplier;
+    }
+
+    get thrownTotal()
+    {
+        if (this.thrownMultiplier === 0)
+        {
+            return game.i18n.localize("THROWN.BASE_NONE");
+        }
+
+        const distance = this.getThrownDistance();
+
+        if (distance === null)
+        {
+            return `${this.thrownMultiplier} \u00D7 ${game.i18n.localize("ATTRIBUTE.STRENGTH")}`;
+        }
+
+        return distance;
+    }
+
+    //#endregion
+
+    get Range()
+    {
+        const format = value => Number(value) > 0
+            ? Number(value)
+            : "-";
+
+        const ranges = [
+            this.range.short,
+            this.range.medium,
+            this.range.long
+        ].map(format).join(" / ");
+
+        switch (this.category)
+        {
             case "melee":
-                return game.i18n.localize("CATEGORY.MELEE");
+
+                return this.thrownMultiplier > 0
+                    ? `${format(this.range.melee)} | ${this.thrownTotal}`
+                    : format(this.range.melee);
+
+            case "grenade-missile":
+
+                return `${format(this.blast)} | ${this.thrownTotal}`;
+
+            case "launcher":
+
+                return `${format(this.blast)} | ${ranges}`;
+
             case "ranged":
-                return game.i18n.localize("CATEGORY.RANGED");
+
+                return `${format(this.salvo)} | ${ranges}`;
+
             default:
-                return game.i18n.localize("CATEGORY.MELEE");
+
+                return "-";
         }
+    }
+
+//#region Range Band Calculation
+
+    getRangeBand(distance, actor = this.parent?.actor)
+    {
+        if (
+            distance == null ||
+            distance === "" ||
+            !Number.isFinite(Number(distance)) ||
+            Number(distance) <= 0
+        )
+        {
+            return undefined;
+        }
+
+        distance = Number(distance);
+
+        if (!this.isRanged)
+        {
+            return undefined;
+        }
+
+        // Thrown Weapons
+        if (this.category === "grenade-missile")
+        {
+            const maximum = this.getThrownDistance(actor);
+
+            return maximum !== null && distance <= maximum
+                ? "thrown"
+                : "";
+        }
+
+        // Ranged Weapons and Launchers
+        for (const band of ["short", "medium", "long"])
+        {
+            const limit = Number(this.range[band] ?? 0);
+
+            if (limit > 0 && distance <= limit)
+            {
+                return band;
+            }
+        }
+
+        return "";
+    }
+
+    //#endregion
+
+    get Category()
+    {
+        return game.i18n.localize(
+            game.wng.config.weaponCategory[this.category]
+            ?? this.category
+        );
     }
 
     get upgradeItems() {

@@ -27,6 +27,8 @@ export const initializeHandlebars = () => {
     traits : "systems/wrath-and-glory/templates/item/partials/traits.hbs",
     keywords : "systems/wrath-and-glory/templates/item/partials/keywords.hbs",
     armourStats: "systems/wrath-and-glory/templates/item/partials/armourStats.hbs",
+    weaponStats: "systems/wrath-and-glory/templates/item/partials/weaponStats.hbs",
+    weaponRange: "systems/wrath-and-glory/templates/item/partials/weaponRange.hbs",
     installedUpgrades: "systems/wrath-and-glory/templates/item/partials/installedUpgrades.hbs",
     damage : "systems/wrath-and-glory/templates/item/partials/damage.hbs",
     combatant : "systems/wrath-and-glory/templates/apps/combatant.hbs"

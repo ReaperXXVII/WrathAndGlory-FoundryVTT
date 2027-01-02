@@ -129,7 +129,10 @@ export default class WnGItemSheet extends WarhammerItemSheetV2
     async _prepareContext(options)
     {
         let context = await super._prepareContext(options);
+
         context.conditions = this.formatConditions();
+
+        //#region Keywords
 
         if (this.document.system.keywordReferences)
         {
@@ -141,14 +144,34 @@ export default class WnGItemSheet extends WarhammerItemSheetV2
 
             context.generalKeywordItems =
                 this.document.system.generalKeywordItems.map(item => ({
-                name: item.name,
-                uuid: item.uuid
-            }));
+                    name: item.name,
+                    uuid: item.uuid
+                }));
         }
 
-    return context;
-  }
+        //#endregion
 
+
+        //#region Damage Totals
+
+        const damage = this.document.system.damage;
+
+        if (typeof damage?.getTotal === "function")
+        {
+            const proficiency = this.document.actor?.proficiency ?? 0;
+
+            context.damageTotals = {
+                damage: damage.getTotal("damage", proficiency),
+                ed: damage.getTotal("ed", proficiency),
+                ap: damage.getTotal("ap", proficiency)
+            };
+        }
+
+        //#endregion
+
+        return context;
+    }
+  
     
     formatConditions() 
     {
